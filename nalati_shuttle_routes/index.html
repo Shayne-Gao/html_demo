@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>那拉提区间车两线游玩大表</title>
+  <style>
+    :root {
+      --bg: #f3f7ef;
+      --paper: #fffdf7;
+      --ink: #26342c;
+      --muted: #617066;
+      --line: #dce6da;
+      --green: #3f7c58;
+      --blue: #3e6d8f;
+      --gold: #b8792f;
+      --soft-green: #ecf5ed;
+      --soft-blue: #edf4f8;
+      --soft-gold: #fbf1df;
+      --danger: #a45137;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(216, 164, 82, 0.22), transparent 28%),
+        radial-gradient(circle at 92% 12%, rgba(62, 109, 143, 0.18), transparent 30%),
+        linear-gradient(135deg, #eef6ef, #f8f1e6);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 24px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1px solid rgba(38, 52, 44, 0.08);
+      border-radius: 30px;
+      box-shadow: 0 24px 70px rgba(36, 61, 45, 0.16);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 34px 38px 26px;
+      background:
+        linear-gradient(120deg, rgba(63, 124, 88, 0.12), rgba(62, 109, 143, 0.11)),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(63, 124, 88, 0.12);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 24px 38px 8px;
+    }
+
+    .quick-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      min-height: 118px;
+    }
+
+    .quick-card strong {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 16px;
+    }
+
+    .quick-card span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .section {
+      padding: 26px 38px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.must { background: #e5f2e8; color: var(--green); }
+    .pill.good { background: #e8f0f6; color: var(--blue); }
+    .pill.short { background: #fbf1df; color: var(--gold); }
+    .pill.skip { background: #f6e7e2; color: var(--danger); }
+
+    .route {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 22px;
+    }
+
+    .route-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      color: #fff;
+    }
+
+    .route-head.sky { background: linear-gradient(120deg, var(--green), #6e9f71); }
+    .route-head.dragon { background: linear-gradient(120deg, var(--blue), #7da4b8); }
+
+    .route-head h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .route-head p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: 0.88;
+    }
+
+    .route-head .time {
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.6;
+      min-width: 180px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    th {
+      background: #f8faf5;
+      color: #405347;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .station {
+      font-weight: 900;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .slot {
+      position: relative;
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      min-height: 150px;
+    }
+
+    .slot::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -12px;
+      width: 12px;
+      height: 2px;
+      background: #b8c9bd;
+    }
+
+    .slot:last-child::after { display: none; }
+
+    .slot-time {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .slot-title {
+      margin: 8px 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .slot-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .tip {
+      padding: 15px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--danger);
+    }
+
+    .footer {
+      padding: 18px 38px 30px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 12px; }
+      .hero, .section, .footer { padding-left: 20px; padding-right: 20px; }
+      .quick, .timeline, .tips { grid-template-columns: 1fr; }
+      .quick { padding-left: 20px; padding-right: 20px; }
+      .route-head { display: block; }
+      .route-head .time { text-align: left; margin-top: 10px; }
+      table { table-layout: auto; }
+      th, td { min-width: 120px; }
+      .table-wrap { overflow-x: auto; }
+      .slot::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">那拉提区间车一日版</div>
+      <h1>空中草原 + 盘龙古道<br />站点推荐大表</h1>
+      <p class="subtitle">
+        适用于没抢到自驾票、上午 10 点后进景区的一日玩法。核心原则：
+        空中草原看经典大草原，盘龙古道补山谷森林和高处视野；河谷草原不单独买，避免重复。
+      </p>
+    </section>
+
+    <section class="quick" aria-label="快速结论">
+      <div class="quick-card">
+        <strong>今天只抓两条线</strong>
+        <span>买空中草原 + 盘龙古道区间车。盘龙线已覆盖部分河谷体验，不再单买河谷。</span>
+      </div>
+      <div class="quick-card">
+        <strong>空中草原重点</strong>
+        <span>天牧台下车拍开阔草原，游牧人家重点玩溪流、草坡、小桥。</span>
+      </div>
+      <div class="quick-card">
+        <strong>盘龙古道重点</strong>
+        <span>蛟龙出海、卧牛岗是核心；森林公园只浅逛，不爬天鹰台。</span>
+      </div>
+      <div class="quick-card">
+        <strong>别踩坑</strong>
+        <span>不排网红桥长队，不加雪莲谷，不追求每站都玩满，别卡末班车。</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>两条线路站点表</h2>
+        <div class="legend">
+          <span class="pill must">必下</span>
+          <span class="pill good">推荐</span>
+          <span class="pill short">短停</span>
+          <span class="pill skip">跳过/看情况</span>
+        </div>
+      </div>
+
+      <article class="route">
+        <header class="route-head sky">
+          <div>
+            <h3>线路 A：空中草原</h3>
+            <p>经典草原视野，小溪、云杉、雪山背景；第一次来那拉提优先玩这条。</p>
+          </div>
+          <div class="time">建议总时长：3.5-4 小时<br />今天重点：天牧台 + 游牧人家</div>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">顺序/站点</th>
+                <th style="width: 12%;">推荐</th>
+                <th style="width: 13%;">建议时间</th>
+                <th style="width: 27%;">为什么下</th>
+                <th style="width: 22%;">怎么玩</th>
+                <th style="width: 12%;">取舍</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="station">1. 天界台</span><span class="small">第一眼空中草原</span></td>
+                <td><span class="pill short">短停</span></td>
+                <td>20-30 分钟</td>
+                <td>适合快速俯瞰草原和山体层次，也可能有滑草等项目。</td>
+                <td>下车看全景，想爬观景台就快去快回，不要消耗太久。</td>
+                <td>时间紧可只看一眼。</td>
+              </tr>
+              <tr>
+                <td><span class="station">2. 天牧台</span><span class="small">开阔草原、人像好拍</span></td>
+                <td><span class="pill good">推荐</span></td>
+                <td>35-50 分钟</td>
+                <td>草原更开阔，雪山/云杉背景更稳定，适合拍人和视频。</td>
+                <td>别挤站点旁，往草原里多走一点，避开人群和区间车。</td>
+                <td>值得下，但别超过 1 小时。</td>
+              </tr>
+              <tr>
+                <td><span class="station">3. 游牧人家</span><span class="small">空中草原精华终点</span></td>
+                <td><span class="pill must">必下</span></td>
+                <td>1.5-2 小时</td>
+                <td>溪流、小桥、草坡、牛羊和云杉背景集中，是非自驾最值得慢玩的点。</td>
+                <td>网红桥排队长就放弃，沿溪流往上走，找人少的小桥和草坡。</td>
+                <td>今天最该留时间的站。</td>
+              </tr>
+              <tr>
+                <td><span class="station">附加：雪莲谷</span><span class="small">游牧人家另购/换乘</span></td>
+                <td><span class="pill skip">不建议</span></td>
+                <td>至少另加 1-2 小时</td>
+                <td>今天已经 10 点后，一日两线时间紧；真实反馈里性价比不算稳定。</td>
+                <td>除非你放弃盘龙古道，否则不要加。</td>
+                <td>今天跳过。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="route">
+        <header class="route-head dragon">
+          <div>
+            <h3>线路 B：盘龙古道 / 盘龙谷道</h3>
+            <p>河谷草原 + 山谷森林 + 高处视野；部分精华段区间车比自驾更完整。</p>
+          </div>
+          <div class="time">建议总时长：3-3.5 小时<br />今天重点：蛟龙出海 + 卧牛岗</div>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">顺序/站点</th>
+                <th style="width: 12%;">推荐</th>
+                <th style="width: 13%;">建议时间</th>
+                <th style="width: 27%;">为什么下</th>
+                <th style="width: 22%;">怎么玩</th>
+                <th style="width: 12%;">取舍</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="station">1. 哈茵赛站</span><span class="small">过路/酒店感</span></td>
+                <td><span class="pill skip">跳过</span></td>
+                <td>0 分钟</td>
+                <td>多个攻略认为这里不是核心景观站，时间紧不值得下。</td>
+                <td>车上看看即可。</td>
+                <td>直接过。</td>
+              </tr>
+              <tr>
+                <td><span class="station">2. 塔吾萨尼</span><span class="small">河谷草原感</span></td>
+                <td><span class="pill short">短停</span></td>
+                <td>15-25 分钟</td>
+                <td>能补到河谷草原的平缓草甸、牛马、远山视野。</td>
+                <td>简单拍照、活动一下，不要在这里耗太久。</td>
+                <td>替代河谷线。</td>
+              </tr>
+              <tr>
+                <td><span class="station">3. 乌孙古迹</span><span class="small">季节性花海/人文点</span></td>
+                <td><span class="pill short">看情况</span></td>
+                <td>0-25 分钟</td>
+                <td>有花海时值得下；没花或人多时，景观优先级不如后面。</td>
+                <td>下车先看现场状态，普通就直接上下一班。</td>
+                <td>别强求。</td>
+              </tr>
+              <tr>
+                <td><span class="station">4. 依提根赛</span><span class="small">进入盘龙段前后</span></td>
+                <td><span class="pill short">短停</span></td>
+                <td>10-20 分钟</td>
+                <td>是盘龙古道转换感开始出现的节点，可短看山谷层次。</td>
+                <td>拍两张、确认后面车次节奏。</td>
+                <td>赶时间可不下。</td>
+              </tr>
+              <tr>
+                <td><span class="station">5. 蛟龙出海</span><span class="small">盘龙线精华</span></td>
+                <td><span class="pill must">必下</span></td>
+                <td>45-60 分钟</td>
+                <td>小红书多篇认为这里是盘龙古道核心，能看山谷、曲线、风和草地层次。</td>
+                <td>找视野开阔处坐一会儿，不只拍照，感受风和山谷。</td>
+                <td>盘龙线最优先。</td>
+              </tr>
+              <tr>
+                <td><span class="station">6. 卧牛岗</span><span class="small">高处视野</span></td>
+                <td><span class="pill good">推荐</span></td>
+                <td>30-45 分钟</td>
+                <td>补充高处草坡和山谷层次，和蛟龙出海组合最好。</td>
+                <td>走到视野更开的地方，不要只在站牌旁拍。</td>
+                <td>时间紧也建议下。</td>
+              </tr>
+              <tr>
+                <td><span class="station">7. 森林公园</span><span class="small">终点/天鹰台起点</span></td>
+                <td><span class="pill short">浅逛</span></td>
+                <td>20-40 分钟</td>
+                <td>有森林和骑马，但深爬天鹰台通常要 3 小时左右。</td>
+                <td>到终点走走即可，今天不要深爬天鹰台。</td>
+                <td>留返程余量。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>今天 10 点后的执行时间轴</h2>
+        <div class="legend">按“尽量玩完整但不赶末班车”的节奏</div>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">10:00-10:40</div>
+          <div class="slot-title">买票上车</div>
+          <div class="slot-desc">游客中心买大门票 + 空中草原 + 盘龙古道。先问清楚当天末班车和换乘点。</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:40-14:20</div>
+          <div class="slot-title">空中草原</div>
+          <div class="slot-desc">天界台短停，天牧台认真拍，游牧人家重点玩；不排网红桥长队。</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">14:20-15:00</div>
+          <div class="slot-title">换线补给</div>
+          <div class="slot-desc">回游客中心或换乘点，吃点东西、上厕所、补水，准备盘龙线。</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">15:00-18:20</div>
+          <div class="slot-title">盘龙古道</div>
+          <div class="slot-desc">塔吾萨尼短停，蛟龙出海和卧牛岗重点下，森林公园浅逛。</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">18:20 以后</div>
+          <div class="slot-title">留返程余量</div>
+          <div class="slot-desc">别卡最后一班；如果下午进线晚，优先保蛟龙出海 + 卧牛岗。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>现场取舍规则</h2>
+      </div>
+      <div class="tips">
+        <div class="tip">
+          <strong>如果排队很长</strong>
+          放弃网红桥、雪莲谷、天鹰台深爬，把时间留给游牧人家、蛟龙出海、卧牛岗。
+        </div>
+        <div class="tip">
+          <strong>如果天气一般</strong>
+          空中草原视野会打折，盘龙古道的森林山谷更稳；下午可适当增加盘龙线时间。
+        </div>
+        <div class="tip">
+          <strong>如果带老人小孩</strong>
+          空中草原少爬坡，盘龙古道只下塔吾萨尼、蛟龙出海、卧牛岗；别深走森林公园。
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      信息依据：小红书非自驾/区间车真实体验帖的共识整理。站点、票价、末班车以那拉提景区当天公告和现场广播为准。
+    </footer>
+  </main>
+</body>
+</html>
