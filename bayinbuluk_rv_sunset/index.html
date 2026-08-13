@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>巴音布鲁克房车日落游玩指南</title>
+  <style>
+    :root {
+      --bg: #f4f0e7;
+      --paper: #fffaf0;
+      --ink: #2f2a23;
+      --muted: #71685c;
+      --line: #e3d8c7;
+      --amber: #c37a32;
+      --sun: #e3a33b;
+      --grass: #4f7f5d;
+      --river: #477c9f;
+      --night: #2c4157;
+      --danger: #a04734;
+      --soft-amber: #fff0d6;
+      --soft-grass: #edf5ec;
+      --soft-river: #edf5f8;
+      --soft-night: #eef2f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(227, 163, 59, 0.28), transparent 28%),
+        radial-gradient(circle at 92% 10%, rgba(71, 124, 159, 0.2), transparent 30%),
+        linear-gradient(135deg, #f8f0df, #edf4ef 55%, #f2efe9);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 24px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      background: rgba(255, 250, 240, 0.96);
+      border: 1px solid rgba(47, 42, 35, 0.08);
+      border-radius: 30px;
+      box-shadow: 0 28px 80px rgba(58, 45, 28, 0.18);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 38px;
+      background:
+        linear-gradient(120deg, rgba(195, 122, 50, 0.14), rgba(71, 124, 159, 0.14)),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(195, 122, 50, 0.13);
+      color: #94551f;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      max-width: 860px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      max-width: 920px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .metric {
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line);
+    }
+
+    .metric b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .section {
+      padding: 28px 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.025em;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 17px;
+      min-height: 150px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.68;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .tag.amber { color: #96581f; background: var(--soft-amber); }
+    .tag.grass { color: var(--grass); background: var(--soft-grass); }
+    .tag.river { color: var(--river); background: var(--soft-river); }
+    .tag.night { color: var(--night); background: var(--soft-night); }
+    .tag.danger { color: var(--danger); background: #f8e9e4; }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 240px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .time {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: var(--soft-amber);
+      color: #93551f;
+      font-weight: 900;
+      text-align: center;
+      padding: 12px;
+      line-height: 1.35;
+    }
+
+    .main-step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 15px 17px;
+    }
+
+    .main-step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .main-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .why {
+      border-radius: 18px;
+      background: #f8f4eb;
+      border: 1px dashed #d8c5aa;
+      padding: 14px;
+      color: #6b5d4d;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    th {
+      background: #fbf7ef;
+      color: #4c4338;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .place {
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .pill.must { color: #95561e; background: var(--soft-amber); }
+    .pill.good { color: var(--grass); background: var(--soft-grass); }
+    .pill.short { color: var(--river); background: var(--soft-river); }
+    .pill.skip { color: var(--danger); background: #f8e9e4; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      padding: 18px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sun);
+    }
+
+    .seat-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .seat {
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .seat strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .seat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #2c4157;
+      color: #fff;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .callout b { color: #ffd789; }
+
+    .footer {
+      padding: 18px 38px 32px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 920px) {
+      body { padding: 12px; }
+      .hero, .section, .footer { padding-left: 20px; padding-right: 20px; }
+      .hero-grid, .cards, .two-col, .seat-map { grid-template-columns: 1fr; }
+      .time-row { grid-template-columns: 1fr; }
+      table { table-layout: auto; }
+      th, td { min-width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">巴音布鲁克 · 房车 + 区间车 + 日落</div>
+      <h1>明天从那拉提出发，晚上看九曲十八弯日落怎么安排</h1>
+      <p class="subtitle">
+        这版按房车出行设计：房车先停在镇上、游客中心外部停车场或正规营地，人坐区间车进景区。
+        核心目标不是早进景区，而是把体力和时间留给九曲十八弯日落。
+      </p>
+      <div class="hero-grid">
+        <div class="metric">
+          <b>推荐进景区</b>
+          <span>16:00-17:00，避免正午暴晒，也刚好赶日落。</span>
+        </div>
+        <div class="metric">
+          <b>核心观景</b>
+          <span>九曲十八弯 / 巴西里克观景台，21:00 后进入黄金时间。</span>
+        </div>
+        <div class="metric">
+          <b>基础预算</b>
+          <span>门票+区间车约 127 元/人；上观景台小交通另算。</span>
+        </div>
+        <div class="metric">
+          <b>返程时间</b>
+          <span>看完日落回游客中心常到 23:00 左右，提前确认房车过夜点。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>先确定房车停哪里</h2>
+        <div class="hint">不要把“能停车”默认理解成“能过夜露营”。</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag grass">最稳方案</span>
+          <h3>镇上/正规营地过夜</h3>
+          <p>优先搜“巴音布鲁克镇”“巴音布鲁克自驾车营地”“巴音布鲁克房车营地”。有补给、餐饮、厕所和安全照明更稳。</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">可问现场</span>
+          <h3>游客中心停车场</h3>
+          <p>适合看完日落直接回房车，但必须现场确认是否允许房车过夜、停车场几点关闭、有没有厕所。</p>
+        </article>
+        <article class="card">
+          <span class="tag danger">不建议</span>
+          <h3>草场/湿地/路边野停</h3>
+          <p>巴音布鲁克是湿地和高寒草场，核心区管控严格，不建议下地露营、明火做饭或在非指定区域过夜。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>明天时间安排</h2>
+        <div class="hint">按那拉提出发、晚上看日落、回房车住宿设计。</div>
+      </div>
+      <div class="timeline">
+        <div class="time-row">
+          <div class="time">09:00-10:00<br />出发</div>
+          <div class="main-step">
+            <h3>那拉提出发，往巴音布鲁克镇</h3>
+            <p>不要太晚出发。路上限速、弯道、停车拍照都会吃时间。房车更要留出慢行余量。</p>
+          </div>
+          <div class="why">为什么：巴音布鲁克真正的任务在晚上，白天路上不要赶到疲劳。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">12:00-14:00<br />到镇上</div>
+          <div class="main-step">
+            <h3>吃饭、加油、补水，确认停车过夜点</h3>
+            <p>先解决房车停放和过夜，不要先进景区再回来找地方。问清楚游客中心停车场是否允许夜停。</p>
+          </div>
+          <div class="why">为什么：看完日落回来很晚，临时找房车停放点会很被动。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">14:00-15:30<br />休整</div>
+          <div class="main-step">
+            <h3>午休，整理随身包</h3>
+            <p>带厚外套、帽子、手套/围巾、水、干粮、充电宝、头灯或小手电、防蚊用品。</p>
+          </div>
+          <div class="why">为什么：山顶等日落风大、冷、久，晚上返程人多且天黑。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">16:00-17:00<br />进景区</div>
+          <div class="main-step">
+            <h3>游客中心购票，坐区间车进景区</h3>
+            <p>推荐买“门票+区间车”套票。导航优先搜“巴音布鲁克游客中心/售票中心”，不要只搜景区大门。</p>
+          </div>
+          <div class="why">为什么：下午进刚好避开暴晒，也能赶上日落前到观景台。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">17:00-18:30<br />前半段</div>
+          <div class="main-step">
+            <h3>天鹅湖短停，草原/巴润寺一带看情况</h3>
+            <p>前半段只做轻松打卡，不要把时间花光。你今晚的主菜是九曲十八弯日落。</p>
+          </div>
+          <div class="why">为什么：游客中心到九曲十八弯附近车程长，后面还要上观景台。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">18:30-20:30<br />上观景台</div>
+          <div class="main-step">
+            <h3>抵达九曲十八弯服务区，选择上山方式</h3>
+            <p>坐观光车约 10 分钟；步行约 30-40 分钟；骑马看现场。建议带娃/老人/房车驾驶员都坐观光车省体力。</p>
+          </div>
+          <div class="why">为什么：前排机位 21 点后人会变多，早上去等更从容。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">21:00-22:10<br />日落</div>
+          <div class="main-step">
+            <h3>九曲十八弯等日落和河道反光</h3>
+            <p>晴天、云少、角度合适时才容易看到“多个太阳”。不要只挤主观景台，可往下一个观景点或中间路段找角度。</p>
+          </div>
+          <div class="why">为什么：日落前 1-1.5 小时光线开始变柔，是拍河道反光的黄金段。</div>
+        </div>
+        <div class="time-row">
+          <div class="time">22:10-23:30<br />返程</div>
+          <div class="main-step">
+            <h3>下观景台，坐区间车回游客中心，再回房车</h3>
+            <p>下山可观光车、步行或滑草。滑草要看排队和儿童身高限制。看完日落后返程大巴排队多，别急躁。</p>
+          </div>
+          <div class="why">为什么：景区会组织游客返程，但坐满发车、排队等待都需要时间。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>景区内怎么玩：站点与取舍</h2>
+        <div class="hint">按区间车游客视角整理。</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 14%;">地点/站点</th>
+              <th style="width: 10%;">推荐</th>
+              <th style="width: 12%;">建议时间</th>
+              <th style="width: 22%;">特点亮点</th>
+              <th style="width: 24%;">为什么这样安排</th>
+              <th style="width: 18%;">注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="place">游客中心/售票中心</span><span class="small">买票、坐区间车起点</span></td>
+              <td><span class="pill must">必到</span></td>
+              <td>30-45 分钟</td>
+              <td>购票、检票、上区间车；也是看完日落后的返程终点。</td>
+              <td>房车先停好，人轻装进景区，减少夜里找车/找停车位的麻烦。</td>
+              <td>别导航错到“景区大门”；先问停车场是否可夜停。</td>
+            </tr>
+            <tr>
+              <td><span class="place">天鹅湖 / 天鹅家园</span><span class="small">湿地、天鹅、栈道</span></td>
+              <td><span class="pill good">短玩</span></td>
+              <td>30-40 分钟</td>
+              <td>湿地生态、天鹅和草原栈道，适合轻松散步和第一站打卡。</td>
+              <td>好看但不是今晚核心，短停即可，把体力留给九曲十八弯。</td>
+              <td>不要离开栈道、踩湿地或靠近鸟类。</td>
+            </tr>
+            <tr>
+              <td><span class="place">巴润寺 / 中途草原观景</span><span class="small">文化点、移动寺庙相关介绍</span></td>
+              <td><span class="pill short">看情况</span></td>
+              <td>10-20 分钟</td>
+              <td>有土尔扈特文化背景和草原视野，适合对历史人文有兴趣的人。</td>
+              <td>如果区间车停靠且时间宽裕就看；如果已经晚了，直接去终点。</td>
+              <td>不同日期停靠规则可能变，以现场广播为准。</td>
+            </tr>
+            <tr>
+              <td><span class="place">九曲十八弯服务区</span><span class="small">区间车终点/换小交通</span></td>
+              <td><span class="pill must">必到</span></td>
+              <td>20-40 分钟</td>
+              <td>这里不是最终观景台，而是上山前的服务区和换乘点。</td>
+              <td>必须在这里选择观光车、步行、骑马等方式上观景台。</td>
+              <td>别以为下区间车就到机位了；还要预留上山时间。</td>
+            </tr>
+            <tr>
+              <td><span class="place">巴西里克观景台</span><span class="small">九曲十八弯核心日落点</span></td>
+              <td><span class="pill must">核心</span></td>
+              <td>2-3 小时</td>
+              <td>河道弯曲、落日反光、传说中的“九个太阳”都在这里看。</td>
+              <td>日落前越早占位越从容；21 点后人多，光线开始进入黄金段。</td>
+              <td>风很大、很冷；多云可能看不到太阳倒影。</td>
+            </tr>
+            <tr>
+              <td><span class="place">滑草下山</span><span class="small">可选娱乐项目</span></td>
+              <td><span class="pill short">可选</span></td>
+              <td>排队看现场</td>
+              <td>日落后滑下去会比较有趣，也能少走下山路。</td>
+              <td>适合体力好、想体验的人；不作为必玩项目。</td>
+              <td>常见约 90-98 元/次；可能有身高/年龄限制，排队可能久。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>票价拆解：哪些包含，哪些另付</h2>
+        <div class="hint">价格以景区当天官方页面为准，这里按近期常见口径做预算。</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">项目</th>
+              <th style="width: 14%;">常见价格</th>
+              <th style="width: 30%;">包含什么</th>
+              <th style="width: 24%;">不包含什么</th>
+              <th style="width: 14%;">建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="place">门票</span></td>
+              <td>约 65 元/人</td>
+              <td>进入巴音布鲁克景区资格。</td>
+              <td>不含区间车、观景台观光车、滑草、骑马。</td>
+              <td>单买不适合普通游客。</td>
+            </tr>
+            <tr>
+              <td><span class="place">门票 + 区间车</span></td>
+              <td>约 127 元/人</td>
+              <td>门票 + 景区区间车，把你送到天鹅湖、九曲十八弯服务区等站点。</td>
+              <td>不含最后上九曲十八弯观景台的小观光车。</td>
+              <td>房车游客首选。</td>
+            </tr>
+            <tr>
+              <td><span class="place">观景台观光车</span></td>
+              <td>约 9-10 元/单程，18-20 元/往返</td>
+              <td>九曲十八弯服务区到高处观景台附近。</td>
+              <td>不包含在 127 元套票里。</td>
+              <td>建议买，省体力。</td>
+            </tr>
+            <tr>
+              <td><span class="place">滑草</span></td>
+              <td>约 90-98 元/次</td>
+              <td>从观景台附近滑下山，体验型项目。</td>
+              <td>不含门票/区间车；排队和限制看现场。</td>
+              <td>看完日落再考虑。</td>
+            </tr>
+            <tr>
+              <td><span class="place">景区自驾服务</span></td>
+              <td>政策近期有调整</td>
+              <td>让符合条件车辆自驾入园，具体按车/按人以当天小程序为准。</td>
+              <td>通常不含九曲十八弯观景台小交通。</td>
+              <td>房车不建议优先选。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>区间车坐哪里更好看</h2>
+        <div class="hint">巴音布鲁克景区内车程长，坐位也影响体验。</div>
+      </div>
+      <div class="seat-map">
+        <article class="seat">
+          <span class="tag river">去程</span>
+          <strong>尽量坐右侧靠窗或前排视野位</strong>
+          <p>去程一般会更期待看草原、湿地和远山。右侧靠窗更方便拍外景，但具体左右风景会受当日线路和车辆方向影响。</p>
+        </article>
+        <article class="seat">
+          <span class="tag amber">返程</span>
+          <strong>返程尽量靠窗，别急着睡</strong>
+          <p>日落后回程常能看到粉紫色晚霞和草原暗下来的层次，小红书有真实反馈说返程晚霞也很漂亮。</p>
+        </article>
+        <article class="seat">
+          <span class="tag grass">盘山/上观景台小交通</span>
+          <strong>小观光车优先选外侧视野位</strong>
+          <p>上九曲十八弯观景台的小交通时间不长，能坐到无遮挡位置就坐；如果人多，不必为座位纠结。</p>
+        </article>
+        <article class="seat">
+          <span class="tag night">带娃/老人</span>
+          <strong>比风景更重要的是少折腾</strong>
+          <p>优先选择上下车方便的位置，别为了前排或靠窗在拥挤时反复换座。</p>
+        </article>
+      </div>
+      <div class="callout">
+        <b>实操提醒：</b>如果司机/讲解广播提到重要景点在某侧，按现场提示调整；巴音布鲁克区间车不是观光小火车，能看风景但不要把“车上视角”当主体验，真正核心仍是九曲十八弯观景台。
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>注意事项清单</h2>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>必须提前做</h3>
+          <ul class="list">
+            <li>到镇上先确认房车今晚停放点，尤其是否允许过夜。</li>
+            <li>问景区当天最晚入园、末班区间车和日落后返程安排。</li>
+            <li>带厚外套、帽子、防风衣，盛夏晚上也会冷。</li>
+            <li>自带水和简餐，景区内餐饮选择有限且时间不一定合适。</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>现场别做</h3>
+          <ul class="list">
+            <li>不要随便在湿地、草场、路边下地露营或生火做饭。</li>
+            <li>不要相信“内部路直达九曲十八弯”的说法。</li>
+            <li>不要卡 20:00 后才到游客中心，时间会非常紧。</li>
+            <li>不要只盯九个太阳，云多时也要接受只看草原日落。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      信息依据：近期小红书真实游记、区间车注意事项帖、票价公开信息与景区公开口径综合整理。
+      票价、开放时间、停车过夜规则、区间车末班和小交通价格都可能随当天现场调整，出发前建议电话确认：0996-5350198。
+    </footer>
+  </main>
+</body>
+</html>
