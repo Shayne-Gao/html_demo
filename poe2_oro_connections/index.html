@@ -1,0 +1,675 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>欧罗武器大师：技能连接与使用频次</title>
+<style>
+body{font:15px/1.65 system-ui,sans-serif;color:#17212e;background:#f5f7fa;margin:0}
+main{max-width:1500px;margin:auto;padding:28px}h1{font-size:26px}h2{margin-top:30px}
+a{color:#175dcc}small{color:#627184}li{margin:6px 0}
+.scroll{overflow:auto;background:white;border:1px solid #d7dfeb;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:960px}th,td{padding:12px;border-bottom:1px solid #dfe5ed;vertical-align:top;text-align:left}
+th{background:#eaf0f8;position:sticky;top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;min-width:420px}
+.term{display:inline-block;background:#edf3fb;color:#163f72;padding:3px 8px;border-radius:5px;cursor:help}
+.term:hover,.term:focus{background:#dbe9fc;outline:2px solid #719cce;outline-offset:1px}
+.term[data-sources]{background:linear-gradient(to right,var(--source-colors));color:#17212e}
+.term[data-sources]:hover,.term[data-sources]:focus{background:linear-gradient(to right,var(--source-colors));outline:2px solid #526477}
+[hidden]{display:none!important}
+.filters{background:white;border:1px solid #d7dfeb;border-radius:8px;padding:16px;margin:18px 0}
+.filter-options,.filter-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.filter-options label{cursor:pointer;padding:5px 10px;border-radius:5px}
+.source-a{background:#ffd1cf}.source-b{background:#c7e1ff}.source-d{background:#ffe69b}
+button{font:inherit;border:1px solid #b8c5d6;border-radius:5px;background:white;padding:4px 12px;cursor:pointer}
+button:hover{background:#edf3fb}input{accent-color:#175dcc}
+#filter-status{color:#526477}.no-supports{color:#627184}
+#term-tooltip{position:fixed;z-index:1000;max-width:min(400px,calc(100vw - 24px));box-sizing:border-box;
+background:#14263c;color:white;border-radius:8px;padding:12px 16px;box-shadow:0 8px 30px #0004;
+white-space:pre-line;pointer-events:none;font-size:14px}
+#term-tooltip[hidden]{display:none}
+.note{background:#fff6de;border:1px solid #ead196;border-radius:8px;padding:16px}
+.excerpt{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px}
+</style><main><h1>欧罗武器大师：技能连接与使用频次</h1>
+<p>核对日期：2026-12-23。按技能分别统计，罗马数字等级分别统计。
+每个辅助的比例＝在该技能上连接此辅助的配置数／使用该技能且已核实连接的配置数。
+技能连接待核实的来源单独标出，不视为未使用辅助，也不计入分母。
+同一作者在其他技能上用了此辅助，不计入这一行。鼠标悬停或键盘聚焦技能、辅助名称可查看作用。</p>
+<p><b>统计范围：</b>仅A、B、D；不同体系的C火流血已移除，不参与页面、比例及当前CSV导出。</p>
+<p><b>示例：</b>地狱阔步的近战 II（3/3）；回音击的强化能量球（2/2）。
+当前原始数据B、D列了剔骨，所以剔骨的近战 II 是（2/2）。D的飞书与WeGame不重复计数。
+比例仅描述原始配置出现次数，不表示推荐程度。作者列了什么就记录什么，不按讨论调整。</p>
+<ul><li><b>A</b>：<a href='https://mobalytics.gg/poe-2/builds/ulfhednar-duelist-league-starter'>Ulf：UBER ORO 原始配置</a></li><li><b>B</b>：<a href='https://app.solvedexile.com/u/fgkorbyn21/infernal-step-master-at-arms'>Korbyn：Infernal Step Master at Arms 原始配置</a></li><li><b>D</b>：<a href='https://kcnxoxccaux6.feishu.cn/wiki/UJk9wHZiDiyZqEkcpnicivRunDh'>Hi铁皮：飞书正文＋WeGame技能快照，合并为同一个来源</a></li></ul>
+<section class="filters" aria-label="来源筛选">
+<b>筛选来源</b>
+<div class="filter-options">
+<label class="source-a"><input type="checkbox" name="source" value="A" checked> A · Ulf · 红</label>
+<label class="source-b"><input type="checkbox" name="source" value="B" checked> B · Korbyn · 蓝</label>
+<label class="source-d"><input type="checkbox" name="source" value="D" checked> D · 铁皮 · 黄</label>
+</div>
+<div class="filter-actions">
+<button type="button" data-select="ABD">展示全部</button>
+<button type="button" data-select="A">只看 A</button>
+<button type="button" data-select="B">只看 B</button>
+<button type="button" data-select="D">只看 D</button>
+</div>
+<small>多选显示所选来源的并集。色带表示当前所选来源中谁使用了该技能、谁在该技能上连接了该辅助；比例随筛选更新。CSV 始终导出完整 A/B/D 原始数据。</small>
+<div id="filter-status" role="status" aria-live="polite"></div>
+</section>
+<p><a href="oro-connections.csv">原始技能连接CSV</a> · <a href="oro-support-frequency.csv">按技能统计CSV</a> · <a href="#iron">铁皮版专区</a> ·
+<a href="#grouped">按技能汇总</a> · <a href="#connections">逐作者原始连接</a></p>
+<h2 id="grouped">技能 → 辅助宝石（该技能下的使用比例）</h2><div id='grouped-table'><div class='scroll'><table><thead><tr><th>技能</th><th>使用该技能的来源 / 连接证据</th><th>辅助宝石（数量/分母），悬停查看作用</th></tr></thead><tbody><tr data-filter-sources='A' data-row-confirmed='A'><td><span class='term' tabindex='0' data-sources='A' data-tip='Sword Slash
+挥剑攻击；效果随姿态变化。' aria-describedby='term-tooltip'>剑挥砍†</span></td><td><span class='visible-sources'>A</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在剑挥砍†上连接此辅助：A。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='节律 / Cadence
+连续使用叠加攻速；短时间使用过多会暂时禁用技能，不是无条件增速。
+在剑挥砍†上连接此辅助：A。' aria-describedby='term-tooltip'>节律<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='A' data-row-confirmed='A'><td><span class='term' tabindex='0' data-sources='A' data-tip='Sand of the Dunes
+武器大师升华提供的沙盘技能。' aria-describedby='term-tooltip'>大漠之沙†</span></td><td><span class='visible-sources'>A</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='侵蚀之沙 / Eroding Sands
+让沙盘具备破甲能力。
+在大漠之沙†上连接此辅助：A。' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='元素穿透 / Elemental Penetration
+击中穿透元素抗性；不是给敌人施加降抗诅咒。
+在大漠之沙†上连接此辅助：A。' aria-describedby='term-tooltip'>元素穿透<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='崩解耐力 / Break Endurance
+完全破甲时，按敌人威能概率获得耐力球。
+在大漠之沙†上连接此辅助：A。' aria-describedby='term-tooltip'>崩解耐力<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='护甲爆破 / Armour Explosion
+完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。
+在大漠之沙†上连接此辅助：A。' aria-describedby='term-tooltip'>护甲爆破<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='近战 II / Close Combat II
+按目标与角色的距离提高伤害，近距离收益高。
+在大漠之沙†上连接此辅助：A。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='ABD' data-row-confirmed='ABD'><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Step
+穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。' aria-describedby='term-tooltip'>地狱阔步</span></td><td><span class='visible-sources'>A、B、D</span> <small class='connection-count'>（已核实连接3份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='元素军械 II / Elemental Armament II
+提高攻击造成的元素伤害。
+在地狱阔步上连接此辅助：A、B、D。
+D的客户端实际词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（3/3）</span></span> <span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='近战 II / Close Combat II
+按目标与角色的距离提高伤害，近距离收益高。
+在地狱阔步上连接此辅助：A、B、D。
+D的客户端实际词条：
+被辅助技能对 1 米内的敌人
+造成的攻击伤害总增 30%，并逐渐降低
+3.5米及以外不提供加成' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（3/3）</span></span> <span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='先祖召唤 II / Ancestral Call II
+周期性给予祖灵强化；不是直接把球数量增加。
+在地狱阔步上连接此辅助：A、B。' aria-describedby='term-tooltip'>先祖召唤 II<span class='ratio'>（2/3）</span></span> <span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='梅德维德的砍伐 / Medved&#x27;s Felling
+怒气相关攻速与击中产怒；需支付生命代价。
+在地狱阔步上连接此辅助：A、D。
+D的客户端实际词条：
+若能支付每 5 点怒火消耗 1% 生命上限的代价，被辅助技能获得梅德维德的砍伐' aria-describedby='term-tooltip'>梅德维德的砍伐<span class='ratio'>（2/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='处决 III / Execute III
+辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+在地狱阔步上连接此辅助：D。
+D的客户端实际词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在地狱阔步上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能的攻击速度提高 20%' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='拉其塔之流† / Rakiata&#x27;s Flow
+受强化的击中将敌人元素抗性视为反转。
+在地狱阔步上连接此辅助：A。' aria-describedby='term-tooltip'>拉其塔之流†<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='火焰协调 / Fire Attunement
+获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。
+在地狱阔步上连接此辅助：B。' aria-describedby='term-tooltip'>火焰协调<span class='ratio'>（1/3）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='AB' data-row-confirmed='AB'><td><span class='term' tabindex='0' data-sources='AB' data-tip='Charge Regulation
+独立精魂技能；根据持有的能量球提供增益，并定期消耗球。' aria-describedby='term-tooltip'>能量球调节</span></td><td><span class='visible-sources'>A、B</span> <small class='connection-count'>（已核实连接2份）</small></td><td>原文未列辅助，不猜补</td></tr><tr data-filter-sources='ABD' data-row-confirmed='ABD'><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Sandblast
+通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。' aria-describedby='term-tooltip'>流沙冲击</span></td><td><span class='visible-sources'>A、B、D</span> <small class='connection-count'>（已核实连接3份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='侵蚀之沙 / Eroding Sands
+让沙盘具备破甲能力。
+在流沙冲击上连接此辅助：A、B、D。
+D的客户端实际词条：
+被辅助技能生成的沙盘击中时粉碎 (1-820) 点护甲' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（3/3）</span></span> <span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='崩解耐力 / Break Endurance
+完全破甲时，按敌人威能概率获得耐力球。
+在流沙冲击上连接此辅助：A、D。
+D的客户端实际词条：
+由被辅助技能造成护甲完全破损的敌人每有一点威力值，有 10% 的溢出几率获得一个耐力能量球。' aria-describedby='term-tooltip'>崩解耐力<span class='ratio'>（2/3）</span></span> <span class='term' tabindex='0' data-sources='BD' data-confirmed='ABD' data-tip='持续时间延长 II / Prolonged Duration II
+延长有持续时间的技能效果。
+在流沙冲击上连接此辅助：B、D。
+D的客户端实际词条：
+被辅助技能的技能效果持续时间总增 35%' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='厄罗克的熔炼术† / Uruk&#x27;s Smelting
+破甲量提高70%；完全破甲使敌人受到更多物理伤害，可叠至20%。不直接提高最终火焰伤害。
+在流沙冲击上连接此辅助：A。' aria-describedby='term-tooltip'>厄罗克的熔炼术†<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='护甲爆破 / Armour Explosion
+完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。
+在流沙冲击上连接此辅助：A。' aria-describedby='term-tooltip'>护甲爆破<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='泽佛伊的恶名 / Zerphi&#x27;s Infamy
+辅助你施放的攻击与战吼。被辅助的技能将需要消耗荣耀，并且当你在技能上消耗生命时会积攒荣耀。被辅助的技能会造成更多伤害，并显著
+扩大影响范围。
+在流沙冲击上连接此辅助：D。
+D的客户端实际词条：
+使用被辅助技能需要 50 点荣耀
+被辅助技能获得的荣耀等于
+在其他技能上消耗的 5% 生命
+被辅助技能的效果范围提高 50%
+被辅助技能造成的伤害总增 50%' aria-describedby='term-tooltip'>泽佛伊的恶名<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='炽烈绝杀 / Blazing Critical
+该技能暴击后，所有攻击获得15%伤害视为火伤，持续5秒；不需要击杀。
+在流沙冲击上连接此辅助：A。' aria-describedby='term-tooltip'>炽烈绝杀<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='范围扩大 II / Magnified Area II
+扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+在流沙冲击上连接此辅助：B。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/3）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='AD' data-row-confirmed='AD'><td><span class='term' tabindex='0' data-sources='AD' data-tip='Herald of Ash
+激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。' aria-describedby='term-tooltip'>灰烬之捷</span></td><td><span class='visible-sources'>A、D</span> <small class='connection-count'>（已核实连接2份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='元素军械 II / Elemental Armament II
+提高攻击造成的元素伤害。
+在灰烬之捷上连接此辅助：A、D。
+D的客户端实际词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='范围扩大 II / Magnified Area II
+扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+在灰烬之捷上连接此辅助：A、D。
+D的客户端实际词条：
+被辅助技能的效果范围提高 45%' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='Combustion‡ / Combustion
+击杀被该技能点燃的敌人后，短时间获得攻击附加火伤；不是单纯点燃增伤。
+在灰烬之捷上连接此辅助：A。' aria-describedby='term-tooltip'>Combustion‡<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='元素穿透 / Elemental Penetration
+击中穿透元素抗性；不是给敌人施加降抗诅咒。
+在灰烬之捷上连接此辅助：A。' aria-describedby='term-tooltip'>元素穿透<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='处决 III / Execute III
+辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+在灰烬之捷上连接此辅助：D。
+D的客户端实际词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='火焰协调 / Fire Attunement
+获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。
+在灰烬之捷上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能获得等同于25%伤害的额外火焰伤害
+被辅助技能造成的冰霜和闪电伤害总降 50%' aria-describedby='term-tooltip'>火焰协调<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='近战 II / Close Combat II
+按目标与角色的距离提高伤害，近距离收益高。
+在灰烬之捷上连接此辅助：A。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/2）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='ABD' data-row-confirmed='ABD'><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Cry
+发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。' aria-describedby='term-tooltip'>炽焰战吼</span></td><td><span class='visible-sources'>A、B、D</span> <small class='connection-count'>（已核实连接3份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='冷酷 / Tireless
+概率不消耗强化次数，延长强化的可用次数。
+在炽焰战吼上连接此辅助：A、B、D。
+D的客户端实际词条：
+被辅助技能有 25% 的几率不计算它们被强化的攻击' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（3/3）</span></span> <span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='愤怒战吼 / Raging Cry
+战吼按范围内敌人威能给予怒气。
+在炽焰战吼上连接此辅助：A、B。' aria-describedby='term-tooltip'>愤怒战吼<span class='ratio'>（2/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='回荡战嚎 / Echoing Cry
+战吼延迟重复、范围变化；有效果折扣和移动距离条件。
+在炽焰战吼上连接此辅助：A。' aria-describedby='term-tooltip'>回荡战嚎<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='持续冲击 II / Enduring Impact II
+辅助任意能击中的技能，使其造成重度晕眩时有几率赋予你 1 个耐力球。 
+在炽焰战吼上连接此辅助：D。
+D的客户端实际词条：
+由被辅助技能造成重度晕眩的敌人每有一点威力值，有 15% 的溢出几率获得一个耐力能量球。' aria-describedby='term-tooltip'>持续冲击 II<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='效能 II / Efficiency II
+降低技能消耗。
+在炽焰战吼上连接此辅助：A。' aria-describedby='term-tooltip'>效能 II<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='洞悉战嚎 / Exposing Cry
+受支持战吼的击中施加曝露。
+在炽焰战吼上连接此辅助：B。' aria-describedby='term-tooltip'>洞悉战嚎<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='火焰专精 / Fire Mastery
+提高受支持火焰技能等级。
+在炽焰战吼上连接此辅助：A。' aria-describedby='term-tooltip'>火焰专精<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='燃怒战吼 II / Enraged Warcry II
+辅助战吼，使其可以消耗怒火来忽略冷却时间。
+在炽焰战吼上连接此辅助：D。
+D的客户端实际词条：
+被辅助的战吼消耗 15 怒火来忽略冷却时间，而非消耗一个耐力球' aria-describedby='term-tooltip'>燃怒战吼 II<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='范围扩大 II / Magnified Area II
+扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+在炽焰战吼上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能的效果范围提高 45%' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/3）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='AB' data-row-confirmed='AB'><td><span class='term' tabindex='0' data-sources='AB' data-tip='Echoing Strikes
+消耗狂怒球强化下一次打击，产生额外残影。' aria-describedby='term-tooltip'>回音击</span></td><td><span class='visible-sources'>A、B</span> <small class='connection-count'>（已核实连接2份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='冷酷 / Tireless
+概率不消耗强化次数，延长强化的可用次数。
+在回音击上连接此辅助：A、B。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='强化能量球 / Heightened Charges
+1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+在回音击上连接此辅助：A、B。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='AB' data-tip='冷却回复 II / Cooldown Recovery II
+提高冷却回复，缩短再次使用的等待。
+在回音击上连接此辅助：B。' aria-describedby='term-tooltip'>冷却回复 II<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AB' data-tip='快速施法 II / Rapid Casting II
+提高施法速度，缩短回音击等技能的施放时间。
+在回音击上连接此辅助：A。' aria-describedby='term-tooltip'>快速施法 II<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AB' data-tip='永续充能 / Perpetual Charge
+概率保留消耗的球，同时仍取得消耗收益。
+在回音击上连接此辅助：A。' aria-describedby='term-tooltip'>永续充能<span class='ratio'>（1/2）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='A' data-row-confirmed='A'><td><span class='term' tabindex='0' data-sources='A' data-tip='Blade Conduit
+剑类闪电范围攻击。' aria-describedby='term-tooltip'>轰雷之剑</span></td><td><span class='visible-sources'>A</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在轰雷之剑上连接此辅助：A。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='持续时间延长 II / Prolonged Duration II
+延长有持续时间的技能效果。
+在轰雷之剑上连接此辅助：A。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='星界投射 / Astral Projection
+将新星类效果投射到目标位置。
+在轰雷之剑上连接此辅助：A。' aria-describedby='term-tooltip'>星界投射<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='范围扩大 II / Magnified Area II
+扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+在轰雷之剑上连接此辅助：A。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='闪电支配 / Innervate
+感电敌人击杀相关的攻击闪电增益。
+在轰雷之剑上连接此辅助：A。' aria-describedby='term-tooltip'>闪电支配<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='ABD' data-row-confirmed='ABD'><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Berserk
+激活时，强化你的怒火，但在未失去怒火时使你损失生命。' aria-describedby='term-tooltip'>盛怒</span></td><td><span class='visible-sources'>A、B、D</span> <small class='connection-count'>（已核实连接3份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='精准 I / Precision I
+提供命中相关增益，并改变精魂需求。
+在盛怒上连接此辅助：A。' aria-describedby='term-tooltip'>精准 I<span class='ratio'>（1/3）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='蛮勇打击 II / Direstrike II
+辅助永久性增益状态技能，激活被辅助技能且低血时，提高你造成的攻击伤害。
+在盛怒上连接此辅助：D。
+D的客户端实际词条：
+低血且有被辅助技能激活时，造成的攻击伤害提高 70%' aria-describedby='term-tooltip'>蛮勇打击 II<span class='ratio'>（1/3）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='A' data-row-confirmed='A'><td><span class='term' tabindex='0' data-sources='A' data-tip='Leap Slam
+跳跃并在落地时攻击。' aria-describedby='term-tooltip'>跃击</span></td><td><span class='visible-sources'>A</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在跃击上连接此辅助：A。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='效能 II / Efficiency II
+降低技能消耗。
+在跃击上连接此辅助：A。' aria-describedby='term-tooltip'>效能 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='狂怒 III / Rage III
+近战击中取得怒气；未满怒气时提高攻击速度。
+在跃击上连接此辅助：A。' aria-describedby='term-tooltip'>狂怒 III<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='神圣降临 / Holy Descent
+落地时产生奉献地面，提供恢复。
+在跃击上连接此辅助：A。' aria-describedby='term-tooltip'>神圣降临<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='AD' data-row-confirmed='AD'><td><span class='term' tabindex='0' data-sources='AD' data-tip='Ancestral Cry
+使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。' aria-describedby='term-tooltip'>先祖战吼</span></td><td><span class='visible-sources'>A、D</span> <small class='connection-count'>（已核实连接2份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='光耀屠杀 / Glorious Carnage
+击杀帮助获得荣耀，支持荣耀技能启动。
+在先祖战吼上连接此辅助：A、D。
+D的客户端实际词条：
+使用被辅助技能击败敌人时生成 1 点荣耀' aria-describedby='term-tooltip'>光耀屠杀<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='强化能量球 / Heightened Charges
+1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+在先祖战吼上连接此辅助：A、D。
+D的客户端实际词条：
+被辅助技能消耗能量球获得的效果有 25% 的几率翻倍' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='持续时间延长 II / Prolonged Duration II
+延长有持续时间的技能效果。
+在先祖战吼上连接此辅助：A、D。
+D的客户端实际词条：
+被辅助技能的技能效果持续时间总增 35%' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='元素军械 II / Elemental Armament II
+提高攻击造成的元素伤害。
+在先祖战吼上连接此辅助：A。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='洞悉战嚎 / Exposing Cry
+受支持战吼的击中施加曝露。
+在先祖战吼上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能击中时造成曝露效果，持续 5 秒' aria-describedby='term-tooltip'>洞悉战嚎<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='近战 II / Close Combat II
+按目标与角色的距离提高伤害，近距离收益高。
+在先祖战吼上连接此辅助：A。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/2）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='B' data-row-confirmed='B'><td><span class='term' tabindex='0' data-sources='B' data-tip='Engage
+突刺攻击；消耗受招架获得狂怒球。' aria-describedby='term-tooltip'>迅猛突刺</span></td><td><span class='visible-sources'>B</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='先祖优势 / Ancestral Advantage
+消耗受招架后，使下一次打击或猛击获得祖灵强化。
+在迅猛突刺上连接此辅助：B。' aria-describedby='term-tooltip'>先祖优势<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='先祖召唤 II / Ancestral Call II
+周期性给予祖灵强化；不是直接把球数量增加。
+在迅猛突刺上连接此辅助：B。' aria-describedby='term-tooltip'>先祖召唤 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在迅猛突刺上连接此辅助：B。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='能量球激增 II / Charge Profusion II
+提高获得能量球时的额外产球能力。
+在迅猛突刺上连接此辅助：B。' aria-describedby='term-tooltip'>能量球激增 II<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='BD' data-row-confirmed='BD'><td><span class='term' tabindex='0' data-sources='BD' data-tip='Eviscerate
+消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。' aria-describedby='term-tooltip'>剔骨</span></td><td><span class='visible-sources'>B、D</span> <small class='connection-count'>（已核实连接2份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='BD' data-confirmed='BD' data-tip='近战 II / Close Combat II
+按目标与角色的距离提高伤害，近距离收益高。
+在剔骨上连接此辅助：B、D。
+D的客户端实际词条：
+被辅助技能对 1 米内的敌人
+造成的攻击伤害总增 30%，并逐渐降低
+3.5米及以外不提供加成' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（2/2）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='BD' data-tip='Momentum‡ / Momentum
+技能单次使用期间实际移动足够距离后增伤；瞬移不计移动距离。
+在剔骨上连接此辅助：B。' aria-describedby='term-tooltip'>Momentum‡<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='元素军械 II / Elemental Armament II
+提高攻击造成的元素伤害。
+在剔骨上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='处决 III / Execute III
+辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+在剔骨上连接此辅助：D。
+D的客户端实际词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='强化能量球 / Heightened Charges
+1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+在剔骨上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能消耗能量球获得的效果有 25% 的几率翻倍' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='快速攻击 II / Rapid Attacks II
+提高攻击速度。
+在剔骨上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能的攻击速度提高 20%' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/2）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='BD' data-tip='怒火锤炼 II / Rageforged II
+消耗怒气增伤，并有概率不实际消耗；没有足够怒气就没有该增伤。
+在剔骨上连接此辅助：B。' aria-describedby='term-tooltip'>怒火锤炼 II<span class='ratio'>（1/2）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='B' data-row-confirmed='B'><td><span class='term' tabindex='0' data-sources='B' data-tip='Scavenged Plating
+精魂技能；完全破甲后叠层，提高护甲。' aria-describedby='term-tooltip'>装甲回收</span></td><td><span class='visible-sources'>B</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='持续时间延长 II / Prolonged Duration II
+延长有持续时间的技能效果。
+在装甲回收上连接此辅助：B。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='物理专精 / Physical Mastery
+提高受支持物理技能等级。
+在装甲回收上连接此辅助：B。' aria-describedby='term-tooltip'>物理专精<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='B' data-row-confirmed='B'><td><span class='term' tabindex='0' data-sources='B' data-tip='Wind Dancer
+精魂技能；提高闪避，被敌人击中后触发反击。' aria-describedby='term-tooltip'>风舞者</span></td><td><span class='visible-sources'>B</span> <small class='connection-count'>（已核实连接1份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='瘫痪 / Maim
+命中施加瘫痪，限制敌人移动。
+在风舞者上连接此辅助：B。' aria-describedby='term-tooltip'>瘫痪<span class='ratio'>（1/1）</span></span> <span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='范围扩大 II / Magnified Area II
+扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+在风舞者上连接此辅助：B。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/1）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='BD' data-row-confirmed='BD'><td><span class='term' tabindex='0' data-sources='BD' data-tip='Raise Shield
+举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。' aria-describedby='term-tooltip'>架盾</span></td><td><span class='visible-sources'>B、D</span> <small class='connection-count'>（已核实连接2份）</small></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='生命偷取 III / Life Leech III
+使受支持攻击的物理伤害偷取生命，并让该偷取不在满血时立即移除。
+在架盾上连接此辅助：D。
+D的客户端实际词条：
+被辅助技能的物理攻击伤害的 16% 转化为生命偷取
+被辅助技能的生命偷取在满血时不会被移除' aria-describedby='term-tooltip'>生命偷取 III<span class='ratio'>（1/2）</span></span><span class='no-supports' hidden>所选来源未列辅助</span></div></td></tr><tr data-filter-sources='D' data-row-confirmed='D'><td><span class='term' tabindex='0' data-sources='D' data-tip='Blood of the Arena
+你少年时便已在血战中磨砺，获得了以物理击中造成失血的能力，并可根据敌人的失血量偷取生命。' aria-describedby='term-tooltip'>斗场之血</span></td><td><span class='visible-sources'>D</span> <small class='connection-count'>（已核实连接1份）</small></td><td>原文未列辅助，不猜补</td></tr><tr data-filter-sources='D' data-row-confirmed='D'><td><span class='term' tabindex='0' data-sources='D' data-tip='Parry
+举起轻盾或圆盾招架下一次击中，格挡该次击中，并以迅猛的横扫进行反击，使敌人失去平衡，使其在短时间内受到的攻击伤害大幅提高。招架会使你获得重度晕眩积蓄。你无法闪避可招架的击中，但闪避使你有同等的几率避免产生重度晕眩积蓄。在就绪姿态下使用此技能时，你会在招架目标前，先向目标冲刺。' aria-describedby='term-tooltip'>招架</span></td><td><span class='visible-sources'>D</span> <small class='connection-count'>（已核实连接1份）</small></td><td>原文未列辅助，不猜补</td></tr></tbody></table></div></div><p id='filter-empty' hidden>未选择来源，请勾选 A、B 或 D。</p><section id='iron' data-filter-sources='D'><h2>D：铁皮版，飞书正文＋WeGame实际连接</h2><p>已读取文档《B站铁皮【武器大师】闪打》，版本号 1089。不修改原飞书文档。</p><p><a href='https://www.wegame.com.cn/helper/poe2/#/share/jgu-0AJrNe3XVYnYM1NbxbgrKXe4o5le9cstj-yE2k1MmdxkUw9AyvL2_ZNpVqOi'>WeGame公开构筑分享</a> · <a href='iron-wegame-skills.json'>技能原始JSON</a>。两个链接同属D来源。下面按JSON顺序保留全部技能记录，包括同名技能的不同等级。</p><div class='scroll'><table><thead><tr><th>WeGame技能 / 等级</th><th>实际辅助连接（保留等级，悬停看作用）</th></tr></thead><tbody><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。' aria-describedby='term-tooltip'>架盾 20(最高等级)</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='使受支持攻击的物理伤害偷取生命，并让该偷取不在满血时立即移除。
+客户端词条：
+被辅助技能的物理攻击伤害的 16% 转化为生命偷取
+被辅助技能的生命偷取在满血时不会被移除' aria-describedby='term-tooltip'>生命偷取 III</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='你少年时便已在血战中磨砺，获得了以物理击中造成失血的能力，并可根据敌人的失血量偷取生命。' aria-describedby='term-tooltip'>斗场之血 20(最高等级)</span></td><td><div class='chips'></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。' aria-describedby='term-tooltip'>地狱阔步 18</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='按目标与角色的距离提高伤害，近距离收益高。
+客户端词条：
+被辅助技能对 1 米内的敌人
+造成的攻击伤害总增 30%，并逐渐降低
+3.5米及以外不提供加成' aria-describedby='term-tooltip'>近战 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='提高攻击造成的元素伤害。
+客户端词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='提高攻击速度。
+客户端词条：
+被辅助技能的攻击速度提高 20%' aria-describedby='term-tooltip'>快速攻击 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+客户端词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III</span> <span class='term' tabindex='0' data-sources='D' data-tip='怒气相关攻速与击中产怒；需支付生命代价。
+客户端词条：
+若能支付每 5 点怒火消耗 1% 生命上限的代价，被辅助技能获得梅德维德的砍伐' aria-describedby='term-tooltip'>梅德维德的砍伐</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。' aria-describedby='term-tooltip'>架盾 1</span></td><td><div class='chips'></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='举起轻盾或圆盾招架下一次击中，格挡该次击中，并以迅猛的横扫进行反击，使敌人失去平衡，使其在短时间内受到的攻击伤害大幅提高。招架会使你获得重度晕眩积蓄。你无法闪避可招架的击中，但闪避使你有同等的几率避免产生重度晕眩积蓄。在就绪姿态下使用此技能时，你会在招架目标前，先向目标冲刺。' aria-describedby='term-tooltip'>招架 1</span></td><td><div class='chips'></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。' aria-describedby='term-tooltip'>灰烬之捷 19</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+客户端词条：
+被辅助技能的效果范围提高 45%' aria-describedby='term-tooltip'>范围扩大 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+客户端词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III</span> <span class='term' tabindex='0' data-sources='D' data-tip='获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。
+客户端词条：
+被辅助技能获得等同于25%伤害的额外火焰伤害
+被辅助技能造成的冰霜和闪电伤害总降 50%' aria-describedby='term-tooltip'>火焰协调</span> <span class='term' tabindex='0' data-sources='D' data-tip='提高攻击造成的元素伤害。
+客户端词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。' aria-describedby='term-tooltip'>剔骨 19</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='提高攻击速度。
+客户端词条：
+被辅助技能的攻击速度提高 20%' aria-describedby='term-tooltip'>快速攻击 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+客户端词条：
+被辅助技能消耗能量球获得的效果有 25% 的几率翻倍' aria-describedby='term-tooltip'>强化能量球</span> <span class='term' tabindex='0' data-sources='D' data-tip='提高攻击造成的元素伤害。
+客户端词条：
+被辅助技能造成的元素攻击伤害总增 25%' aria-describedby='term-tooltip'>元素军械 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+客户端词条：
+在你低血时，被辅助技能的击中伤害总增 30%
+被辅助技能对低血敌人造成的击中伤害总增 30%' aria-describedby='term-tooltip'>处决 III</span> <span class='term' tabindex='0' data-sources='D' data-tip='按目标与角色的距离提高伤害，近距离收益高。
+客户端词条：
+被辅助技能对 1 米内的敌人
+造成的攻击伤害总增 30%，并逐渐降低
+3.5米及以外不提供加成' aria-describedby='term-tooltip'>近战 II</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='激活时，强化你的怒火，但在未失去怒火时使你损失生命。' aria-describedby='term-tooltip'>盛怒 19</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='辅助永久性增益状态技能，激活被辅助技能且低血时，提高你造成的攻击伤害。
+客户端词条：
+低血且有被辅助技能激活时，造成的攻击伤害提高 70%' aria-describedby='term-tooltip'>蛮勇打击 II</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。' aria-describedby='term-tooltip'>炽焰战吼 19</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='概率不消耗强化次数，延长强化的可用次数。
+客户端词条：
+被辅助技能有 25% 的几率不计算它们被强化的攻击' aria-describedby='term-tooltip'>冷酷</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助战吼，使其可以消耗怒火来忽略冷却时间。
+客户端词条：
+被辅助的战吼消耗 15 怒火来忽略冷却时间，而非消耗一个耐力球' aria-describedby='term-tooltip'>燃怒战吼 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助任意能击中的技能，使其造成重度晕眩时有几率赋予你 1 个耐力球。 
+客户端词条：
+由被辅助技能造成重度晕眩的敌人每有一点威力值，有 15% 的溢出几率获得一个耐力能量球。' aria-describedby='term-tooltip'>持续冲击 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+客户端词条：
+被辅助技能的效果范围提高 45%' aria-describedby='term-tooltip'>范围扩大 II</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。' aria-describedby='term-tooltip'>流沙冲击 18</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='完全破甲时，按敌人威能概率获得耐力球。
+客户端词条：
+由被辅助技能造成护甲完全破损的敌人每有一点威力值，有 10% 的溢出几率获得一个耐力能量球。' aria-describedby='term-tooltip'>崩解耐力</span> <span class='term' tabindex='0' data-sources='D' data-tip='让沙盘具备破甲能力。
+客户端词条：
+被辅助技能生成的沙盘击中时粉碎 (1-820) 点护甲' aria-describedby='term-tooltip'>侵蚀之沙</span> <span class='term' tabindex='0' data-sources='D' data-tip='辅助你施放的攻击与战吼。被辅助的技能将需要消耗荣耀，并且当你在技能上消耗生命时会积攒荣耀。被辅助的技能会造成更多伤害，并显著
+扩大影响范围。
+客户端词条：
+使用被辅助技能需要 50 点荣耀
+被辅助技能获得的荣耀等于
+在其他技能上消耗的 5% 生命
+被辅助技能的效果范围提高 50%
+被辅助技能造成的伤害总增 50%' aria-describedby='term-tooltip'>泽佛伊的恶名</span> <span class='term' tabindex='0' data-sources='D' data-tip='延长有持续时间的技能效果。
+客户端词条：
+被辅助技能的技能效果持续时间总增 35%' aria-describedby='term-tooltip'>持续时间延长 II</span></div></td></tr><tr><td><span class='term' tabindex='0' data-sources='D' data-tip='使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。' aria-describedby='term-tooltip'>先祖战吼 18</span></td><td><div class='chips'><span class='term' tabindex='0' data-sources='D' data-tip='受支持战吼的击中施加曝露。
+客户端词条：
+被辅助技能击中时造成曝露效果，持续 5 秒' aria-describedby='term-tooltip'>洞悉战嚎</span> <span class='term' tabindex='0' data-sources='D' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+客户端词条：
+被辅助技能消耗能量球获得的效果有 25% 的几率翻倍' aria-describedby='term-tooltip'>强化能量球</span> <span class='term' tabindex='0' data-sources='D' data-tip='延长有持续时间的技能效果。
+客户端词条：
+被辅助技能的技能效果持续时间总增 35%' aria-describedby='term-tooltip'>持续时间延长 II</span> <span class='term' tabindex='0' data-sources='D' data-tip='击杀帮助获得荣耀，支持荣耀技能启动。
+客户端词条：
+使用被辅助技能击败敌人时生成 1 点荣耀' aria-describedby='term-tooltip'>光耀屠杀</span></div></td></tr></tbody></table></div><p>以下四组是飞书正文的原始文字名单，未与截图技能名建立对应；单独保留，不加入WeGame连接。</p><div class='scroll'><table><thead><tr><th>飞书原文辅助名单（未补等级）</th></tr></thead><tbody><tr><td>近战－元素军械－快速攻击－处决－元素穿透</td></tr><tr><td>快速－攻击－强化能量球－坚韧－处决－近战</td></tr><tr><td>蛮勇打击－活力</td></tr><tr><td>持续时间延长－火焰曝露</td></tr></tbody></table></div><details><summary>展开铁皮正文原始摘录（构筑部分）</summary><pre class='excerpt'>B站铁皮【武器大师】闪打
+QQ群：852831511
+进阶版本一刀秒BOSS
+15D起步版本点击跳转
+300D起步版本点击跳转
+600D进阶版本点击跳转
+1000D进阶版本点击跳转
+2026年12月17日新思路补充
+完全不用自制武器造价更低，天赋更新更适合穷哥们且造价低防御高，不再分武器组只需要溅射和战吼强化
+image.png
+
+目前面板
+
+
+image.png
+
+
+image.png
+
+天赋
+image.png
+
+不得不用武器大师玩闪打的四个理由
+①新职业可以装逼②可以拿盾牌双持减少需求③给三组武器效果强无敌④初始路线可用暗金很好，主要是为了①
+目前这套造价低廉，会随着暗金的掉价越来越便宜，手感好只需要按一个键位刷图，打BOSS不需要猴
+特性天赋
+image.png
+
+特性点，斗场之血-丰饶-瓦尔神器-毁灭（欧罗的贡品）-决心（自制武器）
+
+
+image.png
+
+
+image.png
+
+
+
+image.png
+
+
+image.png
+
+武器套装绑定
+image.png
+
+一号武器绑定决心：6妙一次吸血
+image.png
+
+二号武器绑毁灭：技能上先祖战吼要绑定2号武器
+image.png
+
+三号武器绑审慎：攻击时增加格挡几率，可以和盾牌联动
+天赋&amp;技能
+不想烧脑看的直接一键build，不会导入拉倒最后看教程
+
+B站铁皮【武器大师】闪打.build
+image.png
+
+image.png
+
+image.png
+
+近战-元素军械-快速攻击-处决-元素穿透
+image.png
+
+快速-攻击-强化能量球-坚韧-处决-近战
+image.png
+
+蛮勇打击-活力
+image.png
+
+持续时间延长-火焰曝露
+装备
+欧罗的贡品
+暗金装备买最便宜的可以洗的，火焰伤害＞其他
+地狱阔步可以用完美熔剂升到20级
+image.png
+
+image.png
+
+五芒屏障
+抗性优先补齐＞护甲
+格挡几率提高联动火焰伤害inc伤害
+image.png
+
+收缩指令
+被包围需要的敌人减少4＞其他
+天赋有很多包围属性
+image.png
+
+懦夫之遗
+属性减少越少越好＞其他
+咒符空位推荐紫晶手镯+磐石咒符
+image.png
+
+
+
+
+image.png
+
+
+image.png
+
+项链
+主播项链就是这么垃圾
+等级＞其他       涂油杀手本能
+image.png
+
+image.png
+
+涂油任务在这里
+image.png
+
+戒指
+主播戒指也是这么垃圾
+点伤=抗性＞生命
+image.png
+
+鞋子
+速度=抗性＞护甲作用于元素
+主播穷哥们整不起
+image.png
+
+image.png
+
+手套
+等级＞护甲作用于元素＞抗性
+自制装备过程在下面
+image.png
+
+手找一条这个增加生存
+image.png
+
+武器
+等级=点伤（物理&amp;火点）＞物理百分比&amp;元素伤害＞攻速
+自制装备过程在下面
+image.png
+
+衣服
+抗性=护甲＞护甲作用于元素
+自制装备过程在下面
+image.png
+
+珠宝
+珠宝词缀比较多给大家圈出来了
+重点1找一条击中获得怒火，找3条格挡
+
+
+image.png
+
+
+image.png
+
+可选词缀
+image.png
+
+自制装备过程，所有装备同理
+制作自制戒指过程第一步，上编年史查找词缀点击跳转←
+前缀一条后缀一条
+image.png
+
+第二步打一条需要的精华
+image.png
+
+第三步亵渎+深渊回响找一条想要的词缀
+image.png
+
+第四步用崇高打满即可
+image.png
+
+第五步用新赛季的替换一条不想要的
+image.png
+
+全身抗性都可以调整
+细节盘点
+细节1全身可以用溶剂调整抗性
+image.png
+
+细节2在攻击里面放几个不用的红色石头，为了切换武器套装时一个天赋生效
+image.png
+
+商店词缀正则
+护甲提高|\护甲|速|\+\d+..(大生)|移速|附加|增加.*%物理|技
+以下build简单方便不烧脑，轮椅导入开荒
+不会导入的打开游戏-打开文件夹-放进【BuildPlanner】里就可以了
+image.png
+
+image.png
+
+</pre></details></section><details><summary>采集口径与名称标记</summary><div class='note'><ul><li>仅采集A、B、D原始配置。C按指定范围排除；原始记录另行保留。</li><li>A使用UBER ORO快照，B使用公开配置快照，D使用WeGame技能JSON。不会根据讨论增删技能或辅助。</li><li>同一来源在不同技能上使用相同辅助，不计入其他技能的比例。同一技能在同一来源出现多次，来源计数只算一次。</li><li>WeGame客户端显示名优先；†是同实体数据库简体名，尚无客户端名称证据；‡表示未找到简体对应，保留英文，不猜译。</li><li>悬停只显示词条作用和连接来源，不表示推荐、有效性评价或作者用途判断。</li><li>铁皮飞书正文与WeGame连接分别保留，不拼接成新配置。</li></ul></div></details><details><summary id='connections'>展开逐作者原始连接（保留核对依据）</summary><div class='scroll'><table><thead><tr><th>来源</th><th>技能</th><th>该技能已核实连接的配置数（完整数据）</th><th>技能词条说明</th><th>原始辅助连接及作用</th></tr></thead><tbody><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='A' data-tip='Sword Slash
+挥剑攻击；效果随姿态变化。' aria-describedby='term-tooltip'>剑挥砍†</span></td><td>1</td><td>挥剑攻击；效果随姿态变化。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='连续使用叠加攻速；短时间使用过多会暂时禁用技能，不是无条件增速。' aria-describedby='term-tooltip'>节律<span class='ratio'>（1/1）</span></span>：连续使用叠加攻速；短时间使用过多会暂时禁用技能，不是无条件增速。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='A' data-tip='Sand of the Dunes
+武器大师升华提供的沙盘技能。' aria-describedby='term-tooltip'>大漠之沙†</span></td><td>1</td><td>武器大师升华提供的沙盘技能。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='完全破甲时，按敌人威能概率获得耐力球。' aria-describedby='term-tooltip'>崩解耐力<span class='ratio'>（1/1）</span></span>：完全破甲时，按敌人威能概率获得耐力球。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='让沙盘具备破甲能力。' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（1/1）</span></span>：让沙盘具备破甲能力。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。' aria-describedby='term-tooltip'>护甲爆破<span class='ratio'>（1/1）</span></span>：完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='击中穿透元素抗性；不是给敌人施加降抗诅咒。' aria-describedby='term-tooltip'>元素穿透<span class='ratio'>（1/1）</span></span>：击中穿透元素抗性；不是给敌人施加降抗诅咒。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/1）</span></span>：按目标与角色的距离提高伤害，近距离收益高。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Step
+穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。' aria-describedby='term-tooltip'>地狱阔步</span></td><td>3</td><td>穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。</td><td><span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='周期性给予祖灵强化；不是直接把球数量增加。' aria-describedby='term-tooltip'>先祖召唤 II<span class='ratio'>（2/3）</span></span>：周期性给予祖灵强化；不是直接把球数量增加。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='怒气相关攻速与击中产怒；需支付生命代价。' aria-describedby='term-tooltip'>梅德维德的砍伐<span class='ratio'>（2/3）</span></span>：怒气相关攻速与击中产怒；需支付生命代价。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='受强化的击中将敌人元素抗性视为反转。' aria-describedby='term-tooltip'>拉其塔之流†<span class='ratio'>（1/3）</span></span>：受强化的击中将敌人元素抗性视为反转。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（3/3）</span></span>：提高攻击造成的元素伤害。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（3/3）</span></span>：按目标与角色的距离提高伤害，近距离收益高。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='AB' data-tip='Charge Regulation
+独立精魂技能；根据持有的能量球提供增益，并定期消耗球。' aria-describedby='term-tooltip'>能量球调节</span></td><td>2</td><td>独立精魂技能；根据持有的能量球提供增益，并定期消耗球。</td><td>原文未列辅助</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Sandblast
+通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。' aria-describedby='term-tooltip'>流沙冲击</span></td><td>3</td><td>通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。</td><td><span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='完全破甲时，按敌人威能概率获得耐力球。' aria-describedby='term-tooltip'>崩解耐力<span class='ratio'>（2/3）</span></span>：完全破甲时，按敌人威能概率获得耐力球。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='让沙盘具备破甲能力。' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（3/3）</span></span>：让沙盘具备破甲能力。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。' aria-describedby='term-tooltip'>护甲爆破<span class='ratio'>（1/3）</span></span>：完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='该技能暴击后，所有攻击获得15%伤害视为火伤，持续5秒；不需要击杀。' aria-describedby='term-tooltip'>炽烈绝杀<span class='ratio'>（1/3）</span></span>：该技能暴击后，所有攻击获得15%伤害视为火伤，持续5秒；不需要击杀。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='破甲量提高70%；完全破甲使敌人受到更多物理伤害，可叠至20%。不直接提高最终火焰伤害。' aria-describedby='term-tooltip'>厄罗克的熔炼术†<span class='ratio'>（1/3）</span></span>：破甲量提高70%；完全破甲使敌人受到更多物理伤害，可叠至20%。不直接提高最终火焰伤害。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='AD' data-tip='Herald of Ash
+激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。' aria-describedby='term-tooltip'>灰烬之捷</span></td><td>2</td><td>激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/2）</span></span>：按目标与角色的距离提高伤害，近距离收益高。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（2/2）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='击杀被该技能点燃的敌人后，短时间获得攻击附加火伤；不是单纯点燃增伤。' aria-describedby='term-tooltip'>Combustion‡<span class='ratio'>（1/2）</span></span>：击杀被该技能点燃的敌人后，短时间获得攻击附加火伤；不是单纯点燃增伤。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='击中穿透元素抗性；不是给敌人施加降抗诅咒。' aria-describedby='term-tooltip'>元素穿透<span class='ratio'>（1/2）</span></span>：击中穿透元素抗性；不是给敌人施加降抗诅咒。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（2/2）</span></span>：提高攻击造成的元素伤害。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Cry
+发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。' aria-describedby='term-tooltip'>炽焰战吼</span></td><td>3</td><td>发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。</td><td><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='概率不消耗强化次数，延长强化的可用次数。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（3/3）</span></span>：概率不消耗强化次数，延长强化的可用次数。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='战吼延迟重复、范围变化；有效果折扣和移动距离条件。' aria-describedby='term-tooltip'>回荡战嚎<span class='ratio'>（1/3）</span></span>：战吼延迟重复、范围变化；有效果折扣和移动距离条件。<br><span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='战吼按范围内敌人威能给予怒气。' aria-describedby='term-tooltip'>愤怒战吼<span class='ratio'>（2/3）</span></span>：战吼按范围内敌人威能给予怒气。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='降低技能消耗。' aria-describedby='term-tooltip'>效能 II<span class='ratio'>（1/3）</span></span>：降低技能消耗。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='提高受支持火焰技能等级。' aria-describedby='term-tooltip'>火焰专精<span class='ratio'>（1/3）</span></span>：提高受支持火焰技能等级。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='AB' data-tip='Echoing Strikes
+消耗狂怒球强化下一次打击，产生额外残影。' aria-describedby='term-tooltip'>回音击</span></td><td>2</td><td>消耗狂怒球强化下一次打击，产生额外残影。</td><td><span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span>：1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AB' data-tip='概率保留消耗的球，同时仍取得消耗收益。' aria-describedby='term-tooltip'>永续充能<span class='ratio'>（1/2）</span></span>：概率保留消耗的球，同时仍取得消耗收益。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AB' data-tip='提高施法速度，缩短回音击等技能的施放时间。' aria-describedby='term-tooltip'>快速施法 II<span class='ratio'>（1/2）</span></span>：提高施法速度，缩短回音击等技能的施放时间。<br><span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='概率不消耗强化次数，延长强化的可用次数。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（2/2）</span></span>：概率不消耗强化次数，延长强化的可用次数。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='A' data-tip='Blade Conduit
+剑类闪电范围攻击。' aria-describedby='term-tooltip'>轰雷之剑</span></td><td>1</td><td>剑类闪电范围攻击。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/1）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='感电敌人击杀相关的攻击闪电增益。' aria-describedby='term-tooltip'>闪电支配<span class='ratio'>（1/1）</span></span>：感电敌人击杀相关的攻击闪电增益。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='将新星类效果投射到目标位置。' aria-describedby='term-tooltip'>星界投射<span class='ratio'>（1/1）</span></span>：将新星类效果投射到目标位置。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（1/1）</span></span>：延长有持续时间的技能效果。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Berserk
+激活时，强化你的怒火，但在未失去怒火时使你损失生命。' aria-describedby='term-tooltip'>盛怒</span></td><td>3</td><td>激活时，强化你的怒火，但在未失去怒火时使你损失生命。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='ABD' data-tip='提供命中相关增益，并改变精魂需求。' aria-describedby='term-tooltip'>精准 I<span class='ratio'>（1/3）</span></span>：提供命中相关增益，并改变精魂需求。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='A' data-tip='Leap Slam
+跳跃并在落地时攻击。' aria-describedby='term-tooltip'>跃击</span></td><td>1</td><td>跳跃并在落地时攻击。</td><td><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='落地时产生奉献地面，提供恢复。' aria-describedby='term-tooltip'>神圣降临<span class='ratio'>（1/1）</span></span>：落地时产生奉献地面，提供恢复。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='近战击中取得怒气；未满怒气时提高攻击速度。' aria-describedby='term-tooltip'>狂怒 III<span class='ratio'>（1/1）</span></span>：近战击中取得怒气；未满怒气时提高攻击速度。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='A' data-tip='降低技能消耗。' aria-describedby='term-tooltip'>效能 II<span class='ratio'>（1/1）</span></span>：降低技能消耗。</td></tr><tr data-filter-sources='A'><td>A</td><td><span class='term' tabindex='0' data-sources='AD' data-tip='Ancestral Cry
+使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。' aria-describedby='term-tooltip'>先祖战吼</span></td><td>2</td><td>使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。</td><td><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/2）</span></span>：延长有持续时间的技能效果。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='击杀帮助获得荣耀，支持荣耀技能启动。' aria-describedby='term-tooltip'>光耀屠杀<span class='ratio'>（2/2）</span></span>：击杀帮助获得荣耀，支持荣耀技能启动。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（1/2）</span></span>：按目标与角色的距离提高伤害，近距离收益高。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span>：1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。<br><span class='term' tabindex='0' data-sources='A' data-confirmed='AD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（1/2）</span></span>：提高攻击造成的元素伤害。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Step
+穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。' aria-describedby='term-tooltip'>地狱阔步</span></td><td>3</td><td>穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。</td><td><span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。' aria-describedby='term-tooltip'>火焰协调<span class='ratio'>（1/3）</span></span>：获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（3/3）</span></span>：提高攻击造成的元素伤害。<br><span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='周期性给予祖灵强化；不是直接把球数量增加。' aria-describedby='term-tooltip'>先祖召唤 II<span class='ratio'>（2/3）</span></span>：周期性给予祖灵强化；不是直接把球数量增加。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（3/3）</span></span>：按目标与角色的距离提高伤害，近距离收益高。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='B' data-tip='Engage
+突刺攻击；消耗受招架获得狂怒球。' aria-describedby='term-tooltip'>迅猛突刺</span></td><td>1</td><td>突刺攻击；消耗受招架获得狂怒球。</td><td><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/1）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='提高获得能量球时的额外产球能力。' aria-describedby='term-tooltip'>能量球激增 II<span class='ratio'>（1/1）</span></span>：提高获得能量球时的额外产球能力。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='周期性给予祖灵强化；不是直接把球数量增加。' aria-describedby='term-tooltip'>先祖召唤 II<span class='ratio'>（1/1）</span></span>：周期性给予祖灵强化；不是直接把球数量增加。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='消耗受招架后，使下一次打击或猛击获得祖灵强化。' aria-describedby='term-tooltip'>先祖优势<span class='ratio'>（1/1）</span></span>：消耗受招架后，使下一次打击或猛击获得祖灵强化。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Sandblast
+通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。' aria-describedby='term-tooltip'>流沙冲击</span></td><td>3</td><td>通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。</td><td><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='让沙盘具备破甲能力。' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（3/3）</span></span>：让沙盘具备破甲能力。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/3）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。<br><span class='term' tabindex='0' data-sources='BD' data-confirmed='ABD' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/3）</span></span>：延长有持续时间的技能效果。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='BD' data-tip='Eviscerate
+消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。' aria-describedby='term-tooltip'>剔骨</span></td><td>2</td><td>消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。</td><td><span class='term' tabindex='0' data-sources='B' data-confirmed='BD' data-tip='消耗怒气增伤，并有概率不实际消耗；没有足够怒气就没有该增伤。' aria-describedby='term-tooltip'>怒火锤炼 II<span class='ratio'>（1/2）</span></span>：消耗怒气增伤，并有概率不实际消耗；没有足够怒气就没有该增伤。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='BD' data-tip='技能单次使用期间实际移动足够距离后增伤；瞬移不计移动距离。' aria-describedby='term-tooltip'>Momentum‡<span class='ratio'>（1/2）</span></span>：技能单次使用期间实际移动足够距离后增伤；瞬移不计移动距离。<br><span class='term' tabindex='0' data-sources='BD' data-confirmed='BD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（2/2）</span></span>：按目标与角色的距离提高伤害，近距离收益高。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='AB' data-tip='Charge Regulation
+独立精魂技能；根据持有的能量球提供增益，并定期消耗球。' aria-describedby='term-tooltip'>能量球调节</span></td><td>2</td><td>独立精魂技能；根据持有的能量球提供增益，并定期消耗球。</td><td>原文未列辅助</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Berserk
+激活时，强化你的怒火，但在未失去怒火时使你损失生命。' aria-describedby='term-tooltip'>盛怒</span></td><td>3</td><td>激活时，强化你的怒火，但在未失去怒火时使你损失生命。</td><td>原文未列辅助</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='AB' data-tip='Echoing Strikes
+消耗狂怒球强化下一次打击，产生额外残影。' aria-describedby='term-tooltip'>回音击</span></td><td>2</td><td>消耗狂怒球强化下一次打击，产生额外残影。</td><td><span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span>：1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。<br><span class='term' tabindex='0' data-sources='AB' data-confirmed='AB' data-tip='概率不消耗强化次数，延长强化的可用次数。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（2/2）</span></span>：概率不消耗强化次数，延长强化的可用次数。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='AB' data-tip='提高冷却回复，缩短再次使用的等待。' aria-describedby='term-tooltip'>冷却回复 II<span class='ratio'>（1/2）</span></span>：提高冷却回复，缩短再次使用的等待。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Cry
+发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。' aria-describedby='term-tooltip'>炽焰战吼</span></td><td>3</td><td>发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。</td><td><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='概率不消耗强化次数，延长强化的可用次数。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（3/3）</span></span>：概率不消耗强化次数，延长强化的可用次数。<br><span class='term' tabindex='0' data-sources='AB' data-confirmed='ABD' data-tip='战吼按范围内敌人威能给予怒气。' aria-describedby='term-tooltip'>愤怒战吼<span class='ratio'>（2/3）</span></span>：战吼按范围内敌人威能给予怒气。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='ABD' data-tip='受支持战吼的击中施加曝露。' aria-describedby='term-tooltip'>洞悉战嚎<span class='ratio'>（1/3）</span></span>：受支持战吼的击中施加曝露。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='B' data-tip='Scavenged Plating
+精魂技能；完全破甲后叠层，提高护甲。' aria-describedby='term-tooltip'>装甲回收</span></td><td>1</td><td>精魂技能；完全破甲后叠层，提高护甲。</td><td><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='提高受支持物理技能等级。' aria-describedby='term-tooltip'>物理专精<span class='ratio'>（1/1）</span></span>：提高受支持物理技能等级。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（1/1）</span></span>：延长有持续时间的技能效果。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='B' data-tip='Wind Dancer
+精魂技能；提高闪避，被敌人击中后触发反击。' aria-describedby='term-tooltip'>风舞者</span></td><td>1</td><td>精魂技能；提高闪避，被敌人击中后触发反击。</td><td><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/1）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。<br><span class='term' tabindex='0' data-sources='B' data-confirmed='B' data-tip='命中施加瘫痪，限制敌人移动。' aria-describedby='term-tooltip'>瘫痪<span class='ratio'>（1/1）</span></span>：命中施加瘫痪，限制敌人移动。</td></tr><tr data-filter-sources='B'><td>B</td><td><span class='term' tabindex='0' data-sources='BD' data-tip='Raise Shield
+举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。' aria-describedby='term-tooltip'>架盾</span></td><td>2</td><td>举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。</td><td>原文未列辅助</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='BD' data-tip='Raise Shield
+举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。' aria-describedby='term-tooltip'>架盾</span></td><td>2</td><td>举起盾牌，格挡所有来袭的可格挡击中。在敌人靠近时格挡后立即释放以进行盾牌猛击，对敌人造成伤害并施加晕眩。当你举起盾牌时，格挡的击中不会对你造成轻度晕眩，但格挡过多伤害可能会使你重度晕眩。你举起盾牌时无法闪避，但闪避会提供同等的几率避免产生重度晕眩积蓄。</td><td><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='使受支持攻击的物理伤害偷取生命，并让该偷取不在满血时立即移除。' aria-describedby='term-tooltip'>生命偷取 III<span class='ratio'>（1/2）</span></span>：使受支持攻击的物理伤害偷取生命，并让该偷取不在满血时立即移除。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='D' data-tip='Blood of the Arena
+你少年时便已在血战中磨砺，获得了以物理击中造成失血的能力，并可根据敌人的失血量偷取生命。' aria-describedby='term-tooltip'>斗场之血</span></td><td>1</td><td>你少年时便已在血战中磨砺，获得了以物理击中造成失血的能力，并可根据敌人的失血量偷取生命。</td><td>原文未列辅助</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Step
+穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。' aria-describedby='term-tooltip'>地狱阔步</span></td><td>3</td><td>穿越地狱时承受火焰伤害，以此传送并打击敌人。你使用此技能的次数越多，你被奉献之焰标记得越深，这将提高所受伤害、造成伤害，以及使用此技能时的额外打击次数。</td><td><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（3/3）</span></span>：按目标与角色的距离提高伤害，近距离收益高。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（3/3）</span></span>：提高攻击造成的元素伤害。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/3）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/3）</span></span>：辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='怒气相关攻速与击中产怒；需支付生命代价。' aria-describedby='term-tooltip'>梅德维德的砍伐<span class='ratio'>（2/3）</span></span>：怒气相关攻速与击中产怒；需支付生命代价。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='D' data-tip='Parry
+举起轻盾或圆盾招架下一次击中，格挡该次击中，并以迅猛的横扫进行反击，使敌人失去平衡，使其在短时间内受到的攻击伤害大幅提高。招架会使你获得重度晕眩积蓄。你无法闪避可招架的击中，但闪避使你有同等的几率避免产生重度晕眩积蓄。在就绪姿态下使用此技能时，你会在招架目标前，先向目标冲刺。' aria-describedby='term-tooltip'>招架</span></td><td>1</td><td>举起轻盾或圆盾招架下一次击中，格挡该次击中，并以迅猛的横扫进行反击，使敌人失去平衡，使其在短时间内受到的攻击伤害大幅提高。招架会使你获得重度晕眩积蓄。你无法闪避可招架的击中，但闪避使你有同等的几率避免产生重度晕眩积蓄。在就绪姿态下使用此技能时，你会在招架目标前，先向目标冲刺。</td><td>原文未列辅助</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='AD' data-tip='Herald of Ash
+激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。' aria-describedby='term-tooltip'>灰烬之捷</span></td><td>2</td><td>激活时，受到你的非捷技能攻击造成的足量溢出伤害的敌人会产生爆炸，并根据造成的溢出伤害点燃周围的敌人。</td><td><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（2/2）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/2）</span></span>：辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。' aria-describedby='term-tooltip'>火焰协调<span class='ratio'>（1/2）</span></span>：获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（2/2）</span></span>：提高攻击造成的元素伤害。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='BD' data-tip='Eviscerate
+消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。' aria-describedby='term-tooltip'>剔骨</span></td><td>2</td><td>消耗你的狂怒球，传送至周围敌人身边并对其发动打击。击杀敌人时会肢解该敌人，并延长本次技能的施展时间，使你在更大范围内传送和打击更多次。</td><td><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='提高攻击速度。' aria-describedby='term-tooltip'>快速攻击 II<span class='ratio'>（1/2）</span></span>：提高攻击速度。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（1/2）</span></span>：1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='提高攻击造成的元素伤害。' aria-describedby='term-tooltip'>元素军械 II<span class='ratio'>（1/2）</span></span>：提高攻击造成的元素伤害。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='BD' data-tip='辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。' aria-describedby='term-tooltip'>处决 III<span class='ratio'>（1/2）</span></span>：辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。<br><span class='term' tabindex='0' data-sources='BD' data-confirmed='BD' data-tip='按目标与角色的距离提高伤害，近距离收益高。' aria-describedby='term-tooltip'>近战 II<span class='ratio'>（2/2）</span></span>：按目标与角色的距离提高伤害，近距离收益高。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Berserk
+激活时，强化你的怒火，但在未失去怒火时使你损失生命。' aria-describedby='term-tooltip'>盛怒</span></td><td>3</td><td>激活时，强化你的怒火，但在未失去怒火时使你损失生命。</td><td><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='辅助永久性增益状态技能，激活被辅助技能且低血时，提高你造成的攻击伤害。' aria-describedby='term-tooltip'>蛮勇打击 II<span class='ratio'>（1/3）</span></span>：辅助永久性增益状态技能，激活被辅助技能且低血时，提高你造成的攻击伤害。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Infernal Cry
+发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。' aria-describedby='term-tooltip'>炽焰战吼</span></td><td>3</td><td>发出一声战吼，如果附近有敌人则强化后续近战攻击。瓦解战吼范围内的敌人，令其被击败时触发燃尽。消耗一个耐力球可以跳过此技能的冷却时间。</td><td><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='概率不消耗强化次数，延长强化的可用次数。' aria-describedby='term-tooltip'>冷酷<span class='ratio'>（3/3）</span></span>：概率不消耗强化次数，延长强化的可用次数。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='辅助战吼，使其可以消耗怒火来忽略冷却时间。' aria-describedby='term-tooltip'>燃怒战吼 II<span class='ratio'>（1/3）</span></span>：辅助战吼，使其可以消耗怒火来忽略冷却时间。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='辅助任意能击中的技能，使其造成重度晕眩时有几率赋予你 1 个耐力球。 ' aria-describedby='term-tooltip'>持续冲击 II<span class='ratio'>（1/3）</span></span>：辅助任意能击中的技能，使其造成重度晕眩时有几率赋予你 1 个耐力球。 <br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。' aria-describedby='term-tooltip'>范围扩大 II<span class='ratio'>（1/3）</span></span>：扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='ABD' data-tip='Sandblast
+通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。' aria-describedby='term-tooltip'>流沙冲击</span></td><td>3</td><td>通过攻击击中敌人积累荣耀。荣耀达到上限时，卷起一个致命沙盘，使其在一段时间内始终以你为中心，间隔一定时间对附近敌人造成伤害。沙盘附着于你时，创造额外沙盘会延长其持续时间，延长量有上限。</td><td><span class='term' tabindex='0' data-sources='AD' data-confirmed='ABD' data-tip='完全破甲时，按敌人威能概率获得耐力球。' aria-describedby='term-tooltip'>崩解耐力<span class='ratio'>（2/3）</span></span>：完全破甲时，按敌人威能概率获得耐力球。<br><span class='term' tabindex='0' data-sources='ABD' data-confirmed='ABD' data-tip='让沙盘具备破甲能力。' aria-describedby='term-tooltip'>侵蚀之沙<span class='ratio'>（3/3）</span></span>：让沙盘具备破甲能力。<br><span class='term' tabindex='0' data-sources='D' data-confirmed='ABD' data-tip='辅助你施放的攻击与战吼。被辅助的技能将需要消耗荣耀，并且当你在技能上消耗生命时会积攒荣耀。被辅助的技能会造成更多伤害，并显著
+扩大影响范围。' aria-describedby='term-tooltip'>泽佛伊的恶名<span class='ratio'>（1/3）</span></span>：辅助你施放的攻击与战吼。被辅助的技能将需要消耗荣耀，并且当你在技能上消耗生命时会积攒荣耀。被辅助的技能会造成更多伤害，并显著
+扩大影响范围。<br><span class='term' tabindex='0' data-sources='BD' data-confirmed='ABD' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/3）</span></span>：延长有持续时间的技能效果。</td></tr><tr data-filter-sources='D'><td>D</td><td><span class='term' tabindex='0' data-sources='AD' data-tip='Ancestral Cry
+使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。' aria-describedby='term-tooltip'>先祖战吼</span></td><td>2</td><td>使用点燃敌人获得的荣耀发出战吼，将你变成冈姆的化身。化身冈姆时，你的脚步会触发火山踏步，你使用的近战打击和猛击获得先祖加持，你的近战打击会触发熔火喷发。</td><td><span class='term' tabindex='0' data-sources='D' data-confirmed='AD' data-tip='受支持战吼的击中施加曝露。' aria-describedby='term-tooltip'>洞悉战嚎<span class='ratio'>（1/2）</span></span>：受支持战吼的击中施加曝露。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。' aria-describedby='term-tooltip'>强化能量球<span class='ratio'>（2/2）</span></span>：1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='延长有持续时间的技能效果。' aria-describedby='term-tooltip'>持续时间延长 II<span class='ratio'>（2/2）</span></span>：延长有持续时间的技能效果。<br><span class='term' tabindex='0' data-sources='AD' data-confirmed='AD' data-tip='击杀帮助获得荣耀，支持荣耀技能启动。' aria-describedby='term-tooltip'>光耀屠杀<span class='ratio'>（2/2）</span></span>：击杀帮助获得荣耀，支持荣耀技能启动。</td></tr></tbody></table></div></details><p>原始连接全部保留；不新增、替换或删除作者列出的技能与辅助。</p></main><div id="term-tooltip" role="tooltip" hidden></div><script>
+const tooltip = document.getElementById('term-tooltip');
+let activeTerm = null;
+const sourceInputs = [...document.querySelectorAll('input[name="source"]')];
+const sourceColors = {A: '#ffd1cf', B: '#c7e1ff', D: '#ffe69b'};
+function applyFilter() {
+  hideTip();
+  const selected = sourceInputs.filter(input => input.checked).map(input => input.value);
+  const intersection = sources => [...(sources || '')].filter(source => selected.includes(source));
+  document.querySelectorAll('[data-filter-sources]').forEach(row => {
+    const users = intersection(row.dataset.filterSources);
+    row.hidden = users.length === 0;
+    const sourceLabel = row.querySelector('.visible-sources');
+    if (sourceLabel) sourceLabel.textContent = users.join('、');
+    const count = row.querySelector('.connection-count');
+    if (count) count.textContent = '（已核实连接' + intersection(row.dataset.rowConfirmed).length + '份）';
+  });
+  document.querySelectorAll('.term[data-sources]').forEach(term => {
+    const users = intersection(term.dataset.sources);
+    term.hidden = users.length === 0;
+    const stops = users.flatMap((source, index) => [
+      sourceColors[source] + ' ' + index * 100 / users.length + '%',
+      sourceColors[source] + ' ' + (index + 1) * 100 / users.length + '%'
+    ]);
+    term.style.setProperty('--source-colors', stops.join(', '));
+    const ratio = term.querySelector('.ratio');
+    if (ratio) ratio.textContent = '（' + users.length + '/' + intersection(term.dataset.confirmed).length + '）';
+    if (!term.dataset.originalTip) term.dataset.originalTip = term.dataset.tip;
+    term.dataset.tip = term.dataset.originalTip.replace(
+      /(在[^\n]+上连接此辅助：)[^\n]+/, '$1' + users.join('、') + '。'
+    );
+    if (!users.includes('D')) term.dataset.tip = term.dataset.tip.split('\nD的客户端实际词条：')[0];
+  });
+  document.querySelectorAll('#grouped-table .chips').forEach(chips => {
+    chips.querySelector('.no-supports').hidden = [...chips.querySelectorAll('.term')].some(term => !term.hidden);
+  });
+  const visibleRows = [...document.querySelectorAll('#grouped-table tbody tr')].filter(row => !row.hidden).length;
+  document.getElementById('filter-status').textContent = '当前：' + (selected.join('、') || '未选择来源') + ' · ' + visibleRows + ' 个技能';
+  document.getElementById('filter-empty').hidden = selected.length > 0;
+}
+sourceInputs.forEach(input => input.addEventListener('change', applyFilter));
+document.querySelectorAll('[data-select]').forEach(button => {
+  button.addEventListener('click', () => {
+    sourceInputs.forEach(input => { input.checked = button.dataset.select.includes(input.value); });
+    applyFilter();
+  });
+});
+function showTip(target) {
+  activeTerm = target;
+  tooltip.textContent = target.dataset.tip;
+  tooltip.hidden = false;
+  const rect = target.getBoundingClientRect();
+  const left = Math.max(12, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 12));
+  let top = rect.bottom + 8;
+  if (top + tooltip.offsetHeight > innerHeight - 12) top = rect.top - tooltip.offsetHeight - 8;
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = Math.max(12, top) + 'px';
+}
+function hideTip() { tooltip.hidden = true; activeTerm = null; }
+document.addEventListener('mouseover', event => {
+  const target = event.target.closest('.term');
+  if (target) showTip(target);
+});
+document.addEventListener('mouseout', event => {
+  if (activeTerm && !activeTerm.contains(event.relatedTarget)) hideTip();
+});
+document.addEventListener('focusin', event => {
+  const target = event.target.closest('.term');
+  if (target) showTip(target);
+});
+document.addEventListener('focusout', hideTip);
+document.addEventListener('click', event => {
+  const target = event.target.closest('.term');
+  if (target) showTip(target); else hideTip();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTip(); });
+addEventListener('scroll', hideTip, true);
+addEventListener('resize', hideTip);
+applyFilter();
+</script></html>

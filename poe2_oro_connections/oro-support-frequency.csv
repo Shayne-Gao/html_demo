@@ -1,0 +1,79 @@
+﻿技能简体名,技能英文,辅助简体名,辅助英文,该技能下使用辅助的配置数,该技能已核实连接的配置数,连接该辅助的来源,该技能已核实连接的来源,辅助作用
+剑挥砍†,Sword Slash,快速攻击 II,Rapid Attacks II,1,1,A,A,提高攻击速度。
+剑挥砍†,Sword Slash,节律,Cadence,1,1,A,A,连续使用叠加攻速；短时间使用过多会暂时禁用技能，不是无条件增速。
+大漠之沙†,Sand of the Dunes,侵蚀之沙,Eroding Sands,1,1,A,A,让沙盘具备破甲能力。
+大漠之沙†,Sand of the Dunes,元素穿透,Elemental Penetration,1,1,A,A,击中穿透元素抗性；不是给敌人施加降抗诅咒。
+大漠之沙†,Sand of the Dunes,崩解耐力,Break Endurance,1,1,A,A,完全破甲时，按敌人威能概率获得耐力球。
+大漠之沙†,Sand of the Dunes,护甲爆破,Armour Explosion,1,1,A,A,完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。
+大漠之沙†,Sand of the Dunes,近战 II,Close Combat II,1,1,A,A,按目标与角色的距离提高伤害，近距离收益高。
+地狱阔步,Infernal Step,元素军械 II,Elemental Armament II,3,3,A、B、D,A、B、D,提高攻击造成的元素伤害。
+地狱阔步,Infernal Step,近战 II,Close Combat II,3,3,A、B、D,A、B、D,按目标与角色的距离提高伤害，近距离收益高。
+地狱阔步,Infernal Step,先祖召唤 II,Ancestral Call II,2,3,A、B,A、B、D,周期性给予祖灵强化；不是直接把球数量增加。
+地狱阔步,Infernal Step,梅德维德的砍伐,Medved's Felling,2,3,A、D,A、B、D,怒气相关攻速与击中产怒；需支付生命代价。
+地狱阔步,Infernal Step,处决 III,Execute III,1,3,D,A、B、D,辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+地狱阔步,Infernal Step,快速攻击 II,Rapid Attacks II,1,3,D,A、B、D,提高攻击速度。
+地狱阔步,Infernal Step,拉其塔之流†,Rakiata's Flow,1,3,A,A、B、D,受强化的击中将敌人元素抗性视为反转。
+地狱阔步,Infernal Step,火焰协调,Fire Attunement,1,3,B,A、B、D,获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。
+流沙冲击,Sandblast,侵蚀之沙,Eroding Sands,3,3,A、B、D,A、B、D,让沙盘具备破甲能力。
+流沙冲击,Sandblast,崩解耐力,Break Endurance,2,3,A、D,A、B、D,完全破甲时，按敌人威能概率获得耐力球。
+流沙冲击,Sandblast,持续时间延长 II,Prolonged Duration II,2,3,B、D,A、B、D,延长有持续时间的技能效果。
+流沙冲击,Sandblast,厄罗克的熔炼术†,Uruk's Smelting,1,3,A,A、B、D,破甲量提高70%；完全破甲使敌人受到更多物理伤害，可叠至20%。不直接提高最终火焰伤害。
+流沙冲击,Sandblast,护甲爆破,Armour Explosion,1,3,A,A、B、D,完全破甲时触发火焰爆炸，辅助清怪；价值来自触发，不是破甲直接提高火伤。
+流沙冲击,Sandblast,泽佛伊的恶名,Zerphi's Infamy,1,3,D,A、B、D,"辅助你施放的攻击与战吼。被辅助的技能将需要消耗荣耀，并且当你在技能上消耗生命时会积攒荣耀。被辅助的技能会造成更多伤害，并显著
+扩大影响范围。"
+流沙冲击,Sandblast,炽烈绝杀,Blazing Critical,1,3,A,A、B、D,该技能暴击后，所有攻击获得15%伤害视为火伤，持续5秒；不需要击杀。
+流沙冲击,Sandblast,范围扩大 II,Magnified Area II,1,3,B,A、B、D,扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+灰烬之捷,Herald of Ash,元素军械 II,Elemental Armament II,2,2,A、D,A、D,提高攻击造成的元素伤害。
+灰烬之捷,Herald of Ash,范围扩大 II,Magnified Area II,2,2,A、D,A、D,扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+灰烬之捷,Herald of Ash,Combustion‡,Combustion,1,2,A,A、D,击杀被该技能点燃的敌人后，短时间获得攻击附加火伤；不是单纯点燃增伤。
+灰烬之捷,Herald of Ash,元素穿透,Elemental Penetration,1,2,A,A、D,击中穿透元素抗性；不是给敌人施加降抗诅咒。
+灰烬之捷,Herald of Ash,处决 III,Execute III,1,2,D,A、D,辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+灰烬之捷,Herald of Ash,火焰协调,Fire Attunement,1,2,D,A、D,获得25%伤害视为额外火伤，但少造成冰伤和闪电伤。
+灰烬之捷,Herald of Ash,近战 II,Close Combat II,1,2,A,A、D,按目标与角色的距离提高伤害，近距离收益高。
+炽焰战吼,Infernal Cry,冷酷,Tireless,3,3,A、B、D,A、B、D,概率不消耗强化次数，延长强化的可用次数。
+炽焰战吼,Infernal Cry,愤怒战吼,Raging Cry,2,3,A、B,A、B、D,战吼按范围内敌人威能给予怒气。
+炽焰战吼,Infernal Cry,回荡战嚎,Echoing Cry,1,3,A,A、B、D,战吼延迟重复、范围变化；有效果折扣和移动距离条件。
+炽焰战吼,Infernal Cry,持续冲击 II,Enduring Impact II,1,3,D,A、B、D,辅助任意能击中的技能，使其造成重度晕眩时有几率赋予你 1 个耐力球。 
+炽焰战吼,Infernal Cry,效能 II,Efficiency II,1,3,A,A、B、D,降低技能消耗。
+炽焰战吼,Infernal Cry,洞悉战嚎,Exposing Cry,1,3,B,A、B、D,受支持战吼的击中施加曝露。
+炽焰战吼,Infernal Cry,火焰专精,Fire Mastery,1,3,A,A、B、D,提高受支持火焰技能等级。
+炽焰战吼,Infernal Cry,燃怒战吼 II,Enraged Warcry II,1,3,D,A、B、D,辅助战吼，使其可以消耗怒火来忽略冷却时间。
+炽焰战吼,Infernal Cry,范围扩大 II,Magnified Area II,1,3,D,A、B、D,扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+回音击,Echoing Strikes,冷酷,Tireless,2,2,A、B,A、B,概率不消耗强化次数，延长强化的可用次数。
+回音击,Echoing Strikes,强化能量球,Heightened Charges,2,2,A、B,A、B,1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+回音击,Echoing Strikes,冷却回复 II,Cooldown Recovery II,1,2,B,A、B,提高冷却回复，缩短再次使用的等待。
+回音击,Echoing Strikes,快速施法 II,Rapid Casting II,1,2,A,A、B,提高施法速度，缩短回音击等技能的施放时间。
+回音击,Echoing Strikes,永续充能,Perpetual Charge,1,2,A,A、B,概率保留消耗的球，同时仍取得消耗收益。
+轰雷之剑,Blade Conduit,快速攻击 II,Rapid Attacks II,1,1,A,A,提高攻击速度。
+轰雷之剑,Blade Conduit,持续时间延长 II,Prolonged Duration II,1,1,A,A,延长有持续时间的技能效果。
+轰雷之剑,Blade Conduit,星界投射,Astral Projection,1,1,A,A,将新星类效果投射到目标位置。
+轰雷之剑,Blade Conduit,范围扩大 II,Magnified Area II,1,1,A,A,扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+轰雷之剑,Blade Conduit,闪电支配,Innervate,1,1,A,A,感电敌人击杀相关的攻击闪电增益。
+盛怒,Berserk,精准 I,Precision I,1,3,A,A、B、D,提供命中相关增益，并改变精魂需求。
+盛怒,Berserk,蛮勇打击 II,Direstrike II,1,3,D,A、B、D,辅助永久性增益状态技能，激活被辅助技能且低血时，提高你造成的攻击伤害。
+跃击,Leap Slam,快速攻击 II,Rapid Attacks II,1,1,A,A,提高攻击速度。
+跃击,Leap Slam,效能 II,Efficiency II,1,1,A,A,降低技能消耗。
+跃击,Leap Slam,狂怒 III,Rage III,1,1,A,A,近战击中取得怒气；未满怒气时提高攻击速度。
+跃击,Leap Slam,神圣降临,Holy Descent,1,1,A,A,落地时产生奉献地面，提供恢复。
+先祖战吼,Ancestral Cry,光耀屠杀,Glorious Carnage,2,2,A、D,A、D,击杀帮助获得荣耀，支持荣耀技能启动。
+先祖战吼,Ancestral Cry,强化能量球,Heightened Charges,2,2,A、D,A、D,1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+先祖战吼,Ancestral Cry,持续时间延长 II,Prolonged Duration II,2,2,A、D,A、D,延长有持续时间的技能效果。
+先祖战吼,Ancestral Cry,元素军械 II,Elemental Armament II,1,2,A,A、D,提高攻击造成的元素伤害。
+先祖战吼,Ancestral Cry,洞悉战嚎,Exposing Cry,1,2,D,A、D,受支持战吼的击中施加曝露。
+先祖战吼,Ancestral Cry,近战 II,Close Combat II,1,2,A,A、D,按目标与角色的距离提高伤害，近距离收益高。
+迅猛突刺,Engage,先祖优势,Ancestral Advantage,1,1,B,B,消耗受招架后，使下一次打击或猛击获得祖灵强化。
+迅猛突刺,Engage,先祖召唤 II,Ancestral Call II,1,1,B,B,周期性给予祖灵强化；不是直接把球数量增加。
+迅猛突刺,Engage,快速攻击 II,Rapid Attacks II,1,1,B,B,提高攻击速度。
+迅猛突刺,Engage,能量球激增 II,Charge Profusion II,1,1,B,B,提高获得能量球时的额外产球能力。
+剔骨,Eviscerate,近战 II,Close Combat II,2,2,B、D,B、D,按目标与角色的距离提高伤害，近距离收益高。
+剔骨,Eviscerate,Momentum‡,Momentum,1,2,B,B、D,技能单次使用期间实际移动足够距离后增伤；瞬移不计移动距离。
+剔骨,Eviscerate,元素军械 II,Elemental Armament II,1,2,D,B、D,提高攻击造成的元素伤害。
+剔骨,Eviscerate,处决 III,Execute III,1,2,D,B、D,辅助任意能击中的技能，使其对低血目标造成的伤害总增，当你低血时造成的伤害同样总增。
+剔骨,Eviscerate,强化能量球,Heightened Charges,1,2,D,B、D,1.0为25%概率使消耗球的收益翻倍；不是提高最大球数。
+剔骨,Eviscerate,快速攻击 II,Rapid Attacks II,1,2,D,B、D,提高攻击速度。
+剔骨,Eviscerate,怒火锤炼 II,Rageforged II,1,2,B,B、D,消耗怒气增伤，并有概率不实际消耗；没有足够怒气就没有该增伤。
+装甲回收,Scavenged Plating,持续时间延长 II,Prolonged Duration II,1,1,B,B,延长有持续时间的技能效果。
+装甲回收,Scavenged Plating,物理专精,Physical Mastery,1,1,B,B,提高受支持物理技能等级。
+风舞者,Wind Dancer,瘫痪,Maim,1,1,B,B,命中施加瘫痪，限制敌人移动。
+风舞者,Wind Dancer,范围扩大 II,Magnified Area II,1,1,B,B,扩大技能范围；WeGame当前 II 级词条为效果范围提高45%，未列伤害代价。
+架盾,Raise Shield,生命偷取 III,Life Leech III,1,2,D,B、D,使受支持攻击的物理伤害偷取生命，并让该偷取不在满血时立即移除。
